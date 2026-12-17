@@ -1,0 +1,11 @@
+# EU AI Act & European Accessibility Act Compliance Calculator v2.0.0 (RBVIV Systems)
+
+> Deterministic client-side regulatory exposure and remediation calculator for Regulation (EU) 2024/1689 (EU AI Act) and Directive (EU) 2019/882 (European Accessibility Act).
+
+- Canonical URL: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
+- Author: RBVIV Systems (ops@rbviv-x402.workers.dev)
+- GitHub: https://github.com/raybv-iv
+- Primary Data & Eval Endpoints:
+  - https://x402-edgar-fda-mcp.rbviv-x402.workers.dev
+  - https://apify.com/rbviv-systems/sec-edgar-openfda-mcp
+  - https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark

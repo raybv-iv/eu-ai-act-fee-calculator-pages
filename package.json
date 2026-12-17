@@ -1,0 +1,17 @@
+{
+  "name": "eu-ai-act-and-eaa-compliance-calculator",
+  "version": "2.0.0",
+  "description": "EU AI Act (Regulation 2024/1689) Annex III / Article 50 & European Accessibility Act (Directive 2019/882) Compliance, Fine Exposure & Remediation Cost Calculator.",
+  "homepage": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raybv-iv/eu-ai-act-fee-calculator-pages.git"
+  },
+  "author": "RBVIV Systems <290066404+raybv-iv@users.noreply.github.com>",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/math.test.js && python3 -m unittest discover -s tests -p 'validate_*.py' -v",
+    "test:js": "node --test tests/math.test.js",
+    "test:py": "python3 -m unittest discover -s tests -p 'validate_*.py' -v"
+  }
+}
