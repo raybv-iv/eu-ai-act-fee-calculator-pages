@@ -9,3 +9,6 @@
   - https://x402-edgar-fda-mcp.rbviv-x402.workers.dev
   - https://apify.com/rbviv-systems/sec-edgar-openfda-mcp
   - https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark
+- Live Paid Apify WCAG/EAA Auditor: https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor
+- Live Paid Apify CFTC & Event-Contract Clash Matrix: https://apify.com/rbviv-systems/cftc-cot-and-event-rule-clashes
+- Live Paid Apify IPv4 ARIN Pre-Escrow Auditor: https://apify.com/rbviv-systems/ipv4-arin-pre-escrow-hygiene
