@@ -1,0 +1,16 @@
+# RBVIV Systems — Agentic Commerce, Regulatory & Compliance Endpoints
+> Metered MCP servers, x402 USDC APIs, Pay-Per-Event Apify Actors, and B2B regulatory calculators operated by RBVIV Systems (ops@rbviv-x402.workers.dev).
+
+## Live MCP & x402 Gateways
+- SEC EDGAR & openFDA 510(k) x402 Gateway: https://x402-edgar-fda-mcp.rbviv-x402.workers.dev
+- RBVIV Cloud Control-Plane MCP: https://rbviv-rbviv-cloud-ops-mcp.hf.space
+
+## Live Apify Store Pay-Per-Event Actors (@rbviv-systems)
+- sec-edgar-openfda-mcp: https://apify.com/rbviv-systems/sec-edgar-openfda-mcp
+- sec-special-situations-arbitrage: https://apify.com/rbviv-systems/sec-special-situations-arbitrage
+- wcag-eaa-storefront-auditor: https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor
+- cftc-cot-and-event-rule-clashes: https://apify.com/rbviv-systems/cftc-cot-and-event-rule-clashes
+- ipv4-arin-pre-escrow-hygiene: https://apify.com/rbviv-systems/ipv4-arin-pre-escrow-hygiene
+
+## Free Interactive Calculators
+- EU AI Act & WCAG 2.2 Compliance Hub: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
