@@ -1,1054 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agent Commerce & WCAG 2.2 Readiness Checker — RBVIV Systems</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
-    .tab-active { background-color: #0f172a; color: #f8fafc; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2); }
-    .tab-inactive { color: #475569; }
-    .tab-inactive:hover { background-color: #e2e8f0; color: #0f172a; }
-    pre { white-space: pre-wrap; word-break: break-word; }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2B Storefront &amp; SaaS AI-Agent + EAA Accessibility Readiness Scorer | RBVIV Systems</title>
+  <meta name="description" content="Evaluate B2B storefront and SaaS readiness across llms.txt, /.well-known/mcp.json, OAuth 2.1 S256 PKCE, OpenAPI 3.1, WCAG 2.2 AA / EAA Directive 2019/882, and EU AI Act Articles 50 and 99.">
+  <link rel="canonical" href="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html#app",
+        "name": "B2B Storefront & SaaS AI-Agent + EAA Accessibility Readiness Scorer",
+        "url": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "description": "Interactive readiness calculator scoring llms.txt discovery, /.well-known/mcp.json manifests, OAuth 2.1 S256 PKCE, OpenAPI 3.1 schemas, WCAG 2.2 AA / EAA Directive 2019/882 compliance, and EU AI Act Article 50 and Article 99 obligations.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+        "publisher": { "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/#organization",
+        "name": "RBVIV Systems",
+        "url": "https://github.com/raybv-iv",
+        "email": "ops@rbviv-x402.workers.dev",
+        "sameAs": [
+          "https://github.com/raybv-iv",
+          "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev",
+          "https://apify.com/rbviv-systems/sec-edgar-openfda-mcp",
+          "https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor",
+          "https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why evaluate AI-agent discovery alongside European Accessibility Act (Directive 2019/882) compliance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Deterministic semantic markup, accessible form controls under WCAG 2.2 Level AA, structured OpenAPI 3.1 endpoints, and /.well-known/mcp.json discovery manifests eliminate brittle DOM scraping while reducing EAA Directive 2019/882 enforcement risk across EU digital commerce."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script src="./agent-readiness.js" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
-
-  <!-- Top Navigation -->
-  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 font-extrabold text-sm">
-          RB
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold tracking-tight text-base">RBVIV Systems</span>
-            <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-medium">Free Diagnostic Tool</span>
-          </div>
-          <p class="text-xs text-slate-400">Shopify UCP · OpenAI ACP · x402 Discovery · WCAG 2.2 AA Auditor</p>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 text-xs">
-        <a href="https://apify.com/rbviv-systems" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition font-medium">
-          <span>Batch Apify Actor</span>
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-        <a href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition font-semibold">
-          <span>Live x402 Endpoint</span>
-          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">RBVIV Systems Regulatory &amp; Agentic Infrastructure Suite</p>
+      <h1>B2B Storefront &amp; SaaS AI-Agent + EAA Accessibility Readiness Scorer</h1>
+      <p class="lead">Benchmark technical agent discoverability (<code>/llms.txt</code>, <code>/.well-known/mcp.json</code>, OAuth 2.1 <code>S256</code> PKCE, OpenAPI 3.1) alongside WCAG 2.2 Level AA, European Accessibility Act Directive (EU) 2019/882, and EU AI Act Articles 50 &amp; 99 exposure.</p>
+      <nav class="hub-nav" aria-label="RBVIV Systems Calculator Hubs">
+        <a href="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/">EU AI Act Fee &amp; Readiness Hub</a>
+        <a href="https://raybv-iv.github.io/forced-migration-2027-calculators/">Forced Migration 2027 Calculators</a>
+        <a href="https://raybv-iv.github.io/marketcall-paypercall-calculators/">Marketcall Pay-Per-Call Calculators</a>
+        <a href="https://raybv-iv.github.io/b2b-cost-recovery-calculators/">B2B Cost Recovery Calculators</a>
+        <a href="https://raybv-iv.github.io/state-regulatory-fee-calculators/">State Regulatory Fee Calculators</a>
+        <a href="https://raybv-iv.github.io/special-situations-command-center/">Special Situations Command Center</a>
+      </nav>
     </div>
   </header>
-
-  <!-- Toast Banner -->
-  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-sm flex items-center gap-2.5">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-    <span id="toastMessage">Copied to clipboard.</span>
-  </div>
-
-  <!-- Main Container -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 space-y-6">
-
-    <!-- Hero Input & Archetype Selector -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div>
-          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            E-Commerce & Local Business Agent Readiness Checker
-          </h1>
-          <p class="text-sm text-slate-600 mt-1">
-            Audit structured Product/LocalBusiness JSON-LD, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">OAI-SearchBot</code> vs. <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">GPTBot</code> crawler rules, <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">x402</code> / <code class="bg-slate-100 px-1.5 py-0.5 rounded text-xs">llms.txt</code> headers, and mobile WCAG 2.2 AA revenue leaks.
-          </p>
+  <main class="container">
+    <section class="card calculator-section" aria-labelledby="scorer-heading">
+      <h2 id="scorer-heading">Interactive Technical &amp; Regulatory Readiness Matrix</h2>
+      <form id="agent-readiness-form" class="calculator-form">
+        <div class="grid">
+          <div class="form-group">
+            <label for="llms-txt-status">1. Canonical /llms.txt Index Coverage (16 pts)</label>
+            <select id="llms-txt-status" name="llmsTxtStatus">
+              <option value="none">Missing or 404 on /llms.txt (0 pts)</option>
+              <option value="basic" selected>Basic /llms.txt summary (10 pts)</option>
+              <option value="full">Verified /llms.txt + canonical schemas (16 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mcp-manifest-status">2. /.well-known/mcp.json Discovery Manifest (18 pts)</label>
+            <select id="mcp-manifest-status" name="mcpManifestStatus">
+              <option value="none" selected>No /.well-known/mcp.json endpoint published (0 pts)</option>
+              <option value="static">Static discovery metadata only (10 pts)</option>
+              <option value="verified">Verified /.well-known/mcp.json + Streamable HTTP tools (18 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="oauth-pkce-status">3. OAuth 2.1 S256 PKCE &amp; Scoped Auth (16 pts)</label>
+            <select id="oauth-pkce-status" name="oauthPkceStatus">
+              <option value="none">Unscoped static API keys (0 pts)</option>
+              <option value="optional" selected>OAuth 2.0 optional PKCE (9 pts)</option>
+              <option value="s256">Strict OAuth 2.1 mandatory S256 PKCE (16 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="openapi-schema-status">4. OpenAPI 3.1 &amp; Error Envelopes (14 pts)</label>
+            <select id="openapi-schema-status" name="openapiSchemaStatus">
+              <option value="none">Undocumented routes (0 pts)</option>
+              <option value="v30" selected>OpenAPI 3.0 partial spec (8 pts)</option>
+              <option value="v31">Validated OpenAPI 3.1 + RFC 9457 Problem Details (14 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="wcag-eaa-status">5. WCAG 2.2 Level AA &amp; EAA Directive 2019/882 (20 pts)</label>
+            <select id="wcag-eaa-status" name="wcagEaaStatus">
+              <option value="none">Unaudited storefront with keyboard/ARIA blockers (0 pts)</option>
+              <option value="partial" selected>Partial WCAG 2.1 AA audit (11 pts)</option>
+              <option value="wcag22aa">Verified WCAG 2.2 AA + EAA statement (20 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="ai-act-art50-status">6. EU AI Act Article 50 &amp; Article 99 Controls (16 pts)</label>
+            <select id="ai-act-art50-status" name="aiActArt50Status">
+              <option value="none">No AI disclosure tags (0 pts)</option>
+              <option value="banner" selected>Human banner only (9 pts)</option>
+              <option value="compliant">Full Article 50 user + machine disclosure (16 pts)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="annual-revenue-eur">Annual Global Turnover (EUR)</label>
+            <input type="number" id="annual-revenue-eur" name="annualRevenueEur" min="100000" max="100000000000" step="50000" value="12000000">
+          </div>
+          <div class="form-group">
+            <label for="storefront-pages">Public Storefront &amp; Docs Templates</label>
+            <input type="number" id="storefront-pages" name="storefrontPages" min="1" max="10000" step="1" value="45">
+          </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Load Snapshot:</span>
-          <button type="button" data-preset="shopify_leak" class="preset-btn text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100 hover:bg-slate-200 font-medium text-slate-800 transition">
-            Unoptimized Shopify Store
-          </button>
-          <button type="button" data-preset="local_hvac" class="preset-btn text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 font-medium text-slate-700 transition">
-            Local HVAC Service Site
-          </button>
-          <button type="button" data-preset="hardened_ucp" class="preset-btn text-xs px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 font-medium text-emerald-900 transition">
-            Hardened UCP + x402 Store
-          </button>
-        </div>
-      </div>
-
-      <!-- URL Bar & Live Fetch / Instant Audit -->
-      <form id="auditForm" class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div class="md:col-span-8">
-          <label for="targetUrlInput" class="sr-only">Target Storefront or Business HTTPS URL</label>
-          <input id="targetUrlInput" type="url" required
-                 value="https://shopify.dev/docs/apps/build/checkout"
-                 placeholder="https://your-storefront-domain.com"
-                 class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900">
-        </div>
-        <div class="md:col-span-2">
-          <button type="submit" id="runAuditBtn"
-                  class="w-full px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition flex items-center justify-center gap-1.5">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>Audit Payload</span>
-          </button>
-        </div>
-        <div class="md:col-span-2">
-          <button type="button" id="liveFetchBtn"
-                  class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition flex items-center justify-center gap-1.5">
-            <i data-lucide="globe" class="w-4 h-4"></i>
-            <span>Fetch HTTPS</span>
-          </button>
+        <div class="button-row">
+          <button type="submit" id="calculate-readiness-btn" class="btn btn-primary">Recalculate Readiness &amp; Exposure</button>
         </div>
       </form>
-
-      <div id="fetchStatusBanner" class="hidden text-xs px-3.5 py-2.5 rounded-xl border bg-amber-50 border-amber-200 text-amber-900"></div>
-
-      <!-- Revenue Model Sliders -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-slate-100">
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
-          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
-            <label for="visitorsRange">Monthly Unique Visitors</label>
-            <span id="visitorsLabel" class="font-bold text-slate-900">18,000</span>
-          </div>
-          <input id="visitorsRange" type="range" min="1000" max="250000" step="1000" value="18000" class="w-full accent-slate-900">
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
-          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
-            <label for="convRange">Baseline Conversion Rate</label>
-            <span id="convLabel" class="font-bold text-slate-900">2.8%</span>
-          </div>
-          <input id="convRange" type="range" min="0.5" max="12.0" step="0.1" value="2.8" class="w-full accent-slate-900">
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
-          <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
-            <label for="aovRange">Avg. Order / Qualified Lead Value</label>
-            <span id="aovLabel" class="font-bold text-slate-900">$165</span>
-          </div>
-          <input id="aovRange" type="range" min="25" max="2500" step="5" value="165" class="w-full accent-slate-900">
-        </div>
-      </div>
     </section>
-
-    <!-- Top KPI Strip -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Agent Readiness Score</p>
-        <div class="mt-2 flex items-baseline gap-2.5">
-          <span id="kpiScore" class="text-4xl font-extrabold text-slate-900">0</span>
-          <span class="text-sm text-slate-400 font-medium">/ 100</span>
-          <span id="kpiGradeBadge" class="ml-auto px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">Grade -</span>
-        </div>
-        <p id="kpiStatusSub" class="text-xs text-slate-600 mt-2">Evaluated across 4 commercial pillars.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Monthly Revenue at Risk</p>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiMonthlyRisk" class="text-3xl font-extrabold text-rose-600">$0</span>
-          <span class="text-xs text-slate-400">/ mo</span>
-        </div>
-        <p class="text-xs text-slate-600 mt-2">Estimated leak across AI search & mobile UX.</p>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Annualized Revenue Leak</p>
-        <div class="mt-2 flex items-baseline gap-2">
-          <span id="kpiAnnualRisk" class="text-3xl font-extrabold text-slate-900">$0</span>
-          <span class="text-xs text-slate-400">/ yr</span>
-        </div>
-        <p id="kpiBaselineSub" class="text-xs text-slate-600 mt-2">Against $0/mo baseline volume.</p>
-      </div>
-
-      <div class="bg-slate-900 text-white rounded-2xl border border-slate-800 p-5 shadow-sm flex flex-col justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Automated Fix & Batch Scan</p>
-          <p class="text-sm font-semibold mt-1">Deploy 500-URL catalog scan or instant edge patch</p>
-        </div>
-        <div class="mt-3 flex flex-wrap gap-2">
-          <a href="https://apify.com/rbviv-systems" target="_blank" rel="noopener noreferrer"
-             class="text-xs px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
-            Launch Apify Actor
-          </a>
-          <button type="button" id="jumpCheckoutBtn"
-                  class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-medium transition">
-            x402 API Access
-          </button>
-        </div>
-      </div>
+    <section class="card results-panel" aria-labelledby="results-heading" aria-live="polite">
+      <h2 id="results-heading">Readiness Score, Statutory Exposure &amp; Automated Audit Pipelines</h2>
+      <p class="metric-primary">Score: <span id="readiness-score-value">47</span> / 100 — <span id="readiness-grade-badge">High Remediation Priority</span></p>
+      <p>Modeled EAA Remediation Exposure: <strong id="eaa-penalty-exposure">EUR 148,500</strong> | EU AI Act Article 99 Statutory Ceiling: <strong id="ai-act-art99-cap">EUR 15,000,000</strong></p>
+      <ul id="remediation-checklist" class="checklist"></ul>
+      <ul>
+        <li><a href="https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor">Apify Actor: rbviv-systems/wcag-eaa-storefront-auditor</a></li>
+        <li><a href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev">Live MCP Gateway: x402-edgar-fda-mcp.rbviv-x402.workers.dev</a></li>
+        <li><a href="https://apify.com/rbviv-systems/sec-edgar-openfda-mcp">Apify Actor: rbviv-systems/sec-edgar-openfda-mcp</a></li>
+        <li><a href="https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark">Hugging Face Dataset: RBVIV/sec-fda-grounded-eval-benchmark</a></li>
+        <li><a href="https://github.com/raybv-iv">RBVIV Systems GitHub: github.com/raybv-iv</a></li>
+      </ul>
+      <pre id="audit-json-preview" class="code-block"></pre>
     </section>
-
-    <!-- View Tabs -->
-    <nav class="flex flex-wrap gap-1.5 bg-slate-200/70 p-1.5 rounded-xl w-fit" aria-label="Audit views">
-      <button type="button" data-tab="scorecard" class="view-tab tab-active text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-        1. Scorecard & Dollar Risk
-      </button>
-      <button type="button" data-tab="inspector" class="view-tab tab-inactive text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-        2. HTML / robots.txt / Headers Payload
-      </button>
-      <button type="button" data-tab="remediation" class="view-tab tab-inactive text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-        3. Drop-In Remediation Patch
-      </button>
-      <button type="button" data-tab="checkout" class="view-tab tab-inactive text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg transition">
-        4. Batch Actor & x402 Checkout
-      </button>
-    </nav>
-
-    <!-- TAB 1: Scorecard -->
-    <section id="tab-scorecard" class="space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">4-Pillar Score & Dollar-Risk Distribution</h2>
-            <p class="text-xs text-slate-600 mt-0.5">Each pillar carries 25 points weighted against addressable storefront traffic.</p>
-          </div>
-          <div class="relative h-72 mt-4">
-            <canvas id="pillarChart"></canvas>
-          </div>
-          <div class="mt-3 flex items-center justify-between text-xs text-slate-600 pt-3 border-t border-slate-100">
-            <span>Export deterministic audit JSON receipt</span>
-            <button type="button" id="downloadJsonBtn" class="font-semibold text-slate-900 hover:text-emerald-700 inline-flex items-center gap-1">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Download JSON</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="pillarCardsContainer" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: Payload Inspector -->
-    <section id="tab-inspector" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Raw Storefront & Header Inputs</h2>
-          <p class="text-xs text-slate-600">Paste rendered HTML, <code class="bg-slate-100 px-1 rounded">/robots.txt</code>, <code class="bg-slate-100 px-1 rounded">/llms.txt</code>, and response headers to test changes live before deploying.</p>
-        </div>
-        <button type="button" id="recalcFromInspectorBtn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-          Re-Run Audit on Edited Inputs
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div>
-          <label for="htmlInputArea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Rendered HTML Document</label>
-          <textarea id="htmlInputArea" rows="11" class="w-full font-mono text-xs p-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-        </div>
-        <div class="space-y-4">
-          <div>
-            <label for="robotsInputArea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">/robots.txt Rules</label>
-            <textarea id="robotsInputArea" rows="4" class="w-full font-mono text-xs p-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-          </div>
-          <div>
-            <label for="llmsInputArea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">/llms.txt Markdown Discovery Index</label>
-            <textarea id="llmsInputArea" rows="3" class="w-full font-mono text-xs p-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-          </div>
-          <div>
-            <label for="headersInputArea" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">HTTP Response Headers</label>
-            <textarea id="headersInputArea" rows="3" class="w-full font-mono text-xs p-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"></textarea>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: Drop-In Remediation Patch -->
-    <section id="tab-remediation" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Generated Remediation Artifacts</h2>
-            <p class="text-xs text-slate-600">Copy drop-in configurations generated for your audited domain.</p>
-          </div>
-          <button type="button" id="copyAllPatchesBtn" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-            Copy Complete Patch Bundle
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-emerald-400">1. /robots.txt Crawler Split</span>
-                <button type="button" data-copy-target="patchRobots" class="copy-patch-btn text-xs text-slate-300 hover:text-white underline">Copy</button>
-              </div>
-              <pre id="patchRobots" class="text-xs font-mono text-slate-200"></pre>
-            </div>
-          </div>
-
-          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-emerald-400">2. /llms.txt Discovery Index</span>
-                <button type="button" data-copy-target="patchLlms" class="copy-patch-btn text-xs text-slate-300 hover:text-white underline">Copy</button>
-              </div>
-              <pre id="patchLlms" class="text-xs font-mono text-slate-200"></pre>
-            </div>
-          </div>
-
-          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-bold text-emerald-400">3. Cloudflare / Edge x402 Headers</span>
-                <button type="button" data-copy-target="patchHeaders" class="copy-patch-btn text-xs text-slate-300 hover:text-white underline">Copy</button>
-              </div>
-              <pre id="patchHeaders" class="text-xs font-mono text-slate-200"></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: Checkout & Batch Routing -->
-    <section id="tab-checkout" class="hidden grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">Automated Catalog Sweep</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-3">RBVIV Systems Paid Apify Actor</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Crawl up to 10,000 product URLs, collection templates, and local branch pages via lightweight HTTP parsers with automatic JSON-LD, <code class="bg-slate-100 px-1 rounded">robots.txt</code>, and WCAG 2.2 AA regression diffs.
-          </p>
-        </div>
-        <a href="https://apify.com/rbviv-systems" target="_blank" rel="noopener noreferrer"
-           class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs text-center transition">
-          Open https://apify.com/rbviv-systems
-        </a>
-      </div>
-
-      <div class="bg-white rounded-2xl border-2 border-emerald-500 p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-full">Machine-Payable API / MCP</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-3">Live x402 Verification Endpoint</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Connect autonomous agents, CI/CD pipelines, or Cloudflare Workers directly to our live <code class="bg-slate-100 px-1 rounded">x402</code> endpoint for per-request compliance and structured schema verification.
-          </p>
-        </div>
-        <a href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev" target="_blank" rel="noopener noreferrer"
-           class="mt-5 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs text-center transition">
-          Connect x402-edgar-fda-mcp.rbviv-x402.workers.dev
-        </a>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-2.5 py-1 rounded-full">Turnkey Implementation</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-3">Managed Storefront & Edge Upgrade</h3>
-          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-            Need turnkey Shopify Liquid JSON-LD templates, OpenAI ACP product feed wiring, and WCAG 2.2 AA mobile remediation? Request a fixed-scope engineering sprint from RBVIV Systems.
-          </p>
-        </div>
-        <a id="mailtoAuditLink" href="mailto:ops@rbviv-x402.workers.dev?subject=Agent%20Readiness%20Remediation%20Request"
-           class="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-semibold text-xs text-center transition">
-          Email ops@rbviv-x402.workers.dev
-        </a>
-      </div>
-    </section>
-
   </main>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-      <span>Built by <strong>RBVIV Systems</strong> · Contact: <a href="mailto:ops@rbviv-x402.workers.dev" class="underline hover:text-slate-900">ops@rbviv-x402.workers.dev</a></span>
-      <div class="flex items-center gap-4">
-        <a href="https://apify.com/rbviv-systems" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 underline">Apify Store</a>
-        <a href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 underline">Live x402 Gateway</a>
-      </div>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built by <a href="https://github.com/raybv-iv">RBVIV Systems</a> | Contact: <a href="mailto:ops@rbviv-x402.workers.dev">ops@rbviv-x402.workers.dev</a> | Commit Identity: <code>290066404+raybv-iv@users.noreply.github.com</code></p>
     </div>
   </footer>
-
-  <script>
-    const STUDIO_CONFIG = {
-      studio: "RBVIV Systems",
-      email: "ops@rbviv-x402.workers.dev",
-      apifyUrl: "https://apify.com/rbviv-systems",
-      x402Url: "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev"
-    };
-
-    const PRESETS = {
-      shopify_leak: {
-        url: "https://shopify.dev/docs/api/liquid",
-        visitors: 24000,
-        conv: 2.4,
-        aov: 135,
-        html: `<!DOCTYPE html>
-<html>
-<head>
-  <title>Heritage Canvas Weekender Bag</title>
-  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"><\/script>
-  <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"><\/script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Heritage Canvas Weekender Bag"
-  }
-  <\/script>
-</head>
-<body>
-  <img src="https://shopify.dev/assets/hero.png">
-  <\x62utton><span class="icon-cart"></span><\/button>
-  <input type="email" placeholder="Enter email for 10% off">
-</body>
-</html>`,
-        robots: `User-agent: *\nDisallow: /`,
-        llms: ``,
-        headers: `Content-Type: text/html; charset=utf-8`
-      },
-      local_hvac: {
-        url: "https://www.energy.gov/energysaver/heat-pump-systems",
-        visitors: 6500,
-        conv: 4.2,
-        aov: 480,
-        html: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Midlands 24/7 Heat Pump & HVAC Dispatch</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "HVACBusiness",
-    "name": "Midlands Precision Climate Control",
-    "description": "24/7 emergency heat pump, furnace, and ductwork repair.",
-    "telephone": "+1-803-737-0800",
-    "image": "https://www.energy.gov/sites/default/files/heatpump.png"
-  }
-  <\/script>
-</head>
-<body>
-  <h1>Same-Day Heat Pump Diagnostics</h1>
-  <img src="https://www.energy.gov/sites/default/files/unit.png" alt="High efficiency heat pump condenser" width="640" height="400">
-  <label for="zipField">Service ZIP Code</label>
-  <input id="zipField" type="text">
-</body>
-</html>`,
-        robots: `User-agent: Googlebot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: https://www.energy.gov/sitemap.xml`,
-        llms: ``,
-        headers: `Strict-Transport-Security: max-age=31536000`
-      },
-      hardened_ucp: {
-        url: "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev",
-        visitors: 32000,
-        conv: 3.5,
-        aov: 210,
-        html: `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RBVIV Reference Agent-Ready Storefront</title>
-  <link rel="ucp" href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/.well-known/ucp">
-  <link rel="acp" href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/.well-known/acp.json">
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"><\/script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "Industrial Thermal Sensor Kit",
-    "description": "Calibrated multi-zone industrial sensor kit with instant UCP agent checkout.",
-    "sku": "RBV-TS-900",
-    "image": "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/assets/sensor.png",
-    "offers": {
-      "@type": "Offer",
-      "price": "210.00",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow" }
-    }
-  }
-  <\/script>
-</head>
-<body>
-  <\x61 href="tel:+18882255322" aria-label="Call commercial dispatch">Call Commercial Dispatch</a>
-  <img src="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/assets/sensor.png" alt="Industrial thermal sensor kit" width="800" height="600">
-  <label for="qtyInput">Order Quantity</label>
-  <input id="qtyInput" type="number" value="1">
-  <\x62utton type="button">Instant Agent Checkout<\/button>
-</body>
-</html>`,
-        robots: `User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /checkout/\n\nUser-agent: ClaudeBot\nDisallow: /checkout/\n\nUser-agent: Google-Extended\nDisallow: /checkout/\n\nSitemap: https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/sitemap.xml`,
-        llms: `# RBVIV Reference Storefront\n\n> Verified UCP, OpenAI ACP, and x402 machine-payable catalog endpoints.\n\n- [Catalog Manifest](https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/.well-known/ucp)`,
-        headers: `Strict-Transport-Security: max-age=63072000; includeSubDomains\nX-X402-Endpoint: https://x402-edgar-fda-mcp.rbviv-x402.workers.dev\nLink: </llms.txt>; rel="llms-txt", </.well-known/ucp>; rel="ucp"`
-      }
-    };
-
-    let chartInstance = null;
-    let latestAuditReport = null;
-
-    function showToast(msg) {
-      const el = document.getElementById("toastBanner");
-      document.getElementById("toastMessage").textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
-    }
-
-    function copyTextSafe(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Copied to clipboard.")).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); showToast("Copied to clipboard."); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function parseRobotsClient(robotsTxt) {
-      const groups = {};
-      let current = [];
-      let seenRule = false;
-      (robotsTxt || "").split(/\r?\n/).forEach(raw => {
-        const line = raw.split("#")[0].trim();
-        const idx = line.indexOf(":");
-        if (!line || idx === -1) return;
-        const key = line.slice(0, idx).trim().toLowerCase();
-        const val = line.slice(idx + 1).trim();
-        if (key === "user-agent") {
-          const ua = val.toLowerCase();
-          if (seenRule) { current = []; seenRule = false; }
-          current.push(ua);
-          if (!groups[ua]) groups[ua] = { allow: [], disallow: [] };
-        } else if ((key === "allow" || key === "disallow") && current.length) {
-          seenRule = true;
-          current.forEach(ua => {
-            if (!groups[ua]) groups[ua] = { allow: [], disallow: [] };
-            groups[ua][key].push(val);
-          });
-        }
-      });
-      return groups;
-    }
-
-    function isBotAllowedClient(groups, bot, path) {
-      const rules = groups[bot.toLowerCase()] || groups["*"];
-      if (!rules) return true;
-      let bestLen = -1;
-      let allow = true;
-      (rules.allow || []).forEach(p => {
-        if (p && path.startsWith(p) && p.length >= bestLen) { bestLen = p.length; allow = true; }
-      });
-      (rules.disallow || []).forEach(p => {
-        if (p && path.startsWith(p) && p.length > bestLen) { bestLen = p.length; allow = false; }
-      });
-      return allow;
-    }
-
-    function parseHeadersBlock(raw) {
-      const map = {};
-      (raw || "").split(/\r?\n/).forEach(line => {
-        const idx = line.indexOf(":");
-        if (idx > 0) {
-          map[line.slice(0, idx).trim().toLowerCase()] = line.slice(idx + 1).trim();
-        }
-      });
-      return map;
-    }
-
-    function flattenJsonLd(node, acc) {
-      if (!node) return acc;
-      if (Array.isArray(node)) { node.forEach(n => flattenJsonLd(n, acc)); return acc; }
-      if (typeof node === "object") {
-        acc.push(node);
-        if (Array.isArray(node["@graph"])) node["@graph"].forEach(g => flattenJsonLd(g, acc));
-      }
-      return acc;
-    }
-
-    function evaluateAudit() {
-      const urlVal = document.getElementById("targetUrlInput").value.trim() || "https://shopify.dev";
-      const html = document.getElementById("htmlInputArea").value;
-      const robots = document.getElementById("robotsInputArea").value;
-      const llms = document.getElementById("llmsInputArea").value;
-      const headers = parseHeadersBlock(document.getElementById("headersInputArea").value);
-
-      const visitors = Number(document.getElementById("visitorsRange").value) || 15000;
-      const convPct = Number(document.getElementById("convRange").value) || 2.8;
-      const aov = Number(document.getElementById("aovRange").value) || 145;
-
-      document.getElementById("visitorsLabel").textContent = visitors.toLocaleString();
-      document.getElementById("convLabel").textContent = convPct.toFixed(1) + "%";
-      document.getElementById("aovLabel").textContent = "$" + aov.toLocaleString();
-
-      const baselineMonthlyRev = visitors * (convPct / 100) * aov;
-      const parser = new DOMParser();
-      const doc = parser.parseFromString(html || "<html></html>", "text/html");
-
-      // Pillar A: UCP & JSON-LD (25)
-      let scoreA = 0;
-      const findingsA = [];
-      const fixesA = [];
-      const validTypes = new Set(["Product","ProductGroup","LocalBusiness","HVACBusiness","Plumber","RoofingContractor","Dentist","LegalService","Store"]);
-      const ldScripts = Array.from(doc.querySelectorAll('script[type*="ld+json"]'));
-      const entities = [];
-      let badJson = 0;
-
-      ldScripts.forEach(s => {
-        try {
-          const parsed = JSON.parse(s.textContent.trim());
-          flattenJsonLd(parsed, []).forEach(item => {
-            const rawT = Array.isArray(item["@type"]) ? item["@type"] : [item["@type"]];
-            if (rawT.some(t => t && validTypes.has(String(t).split("/").pop()))) entities.push(item);
-          });
-        } catch (e) { badJson++; }
-      });
-
-      if (badJson > 0) {
-        findingsA.push(`Malformed JSON-LD syntax in ${badJson} script block(s).`);
-        fixesA.push("Fix JSON-LD syntax errors so shopping crawlers parse structured offers.");
-      }
-      if (entities.length > 0) {
-        scoreA += 7;
-        const ent = entities[0];
-        findingsA.push(`Structured JSON-LD entity (${ent["@type"]}) detected.`);
-        if (ent.name && ent.description) { scoreA += 4; findingsA.push("Includes canonical `name` and `description`."); }
-        else { fixesA.push("Add `name` and `description` attributes to JSON-LD entity."); }
-
-        if ((ent.sku || ent.gtin || ent.mpn || ent.telephone) && ent.image) {
-          scoreA += 4;
-          findingsA.push("Verified catalog identifier (`sku`/`gtin`/`telephone`) and `image`.");
-        } else {
-          fixesA.push("Include `sku`/`gtin` (or `telephone`) plus `image` URL.");
-        }
-
-        const rawOffer = Array.isArray(ent.offers) ? ent.offers[0] : ent.offers;
-        if (rawOffer && (rawOffer.price !== undefined || rawOffer.lowPrice !== undefined)) {
-          if (rawOffer.priceCurrency && rawOffer.availability) {
-            scoreA += 4;
-            findingsA.push("Structured `Offer` specifies `price`, `priceCurrency`, and `availability`.");
-          } else {
-            scoreA += 2;
-            fixesA.push("Add ISO `priceCurrency` and `availability` inside `offers`.");
-          }
-          if (rawOffer.shippingDetails || rawOffer.hasMerchantReturnPolicy || ent.hasMerchantReturnPolicy) {
-            scoreA += 2;
-            findingsA.push("Merchant return/shipping policy metadata verified.");
-          } else {
-            fixesA.push("Add `hasMerchantReturnPolicy` and `shippingDetails` for enriched AI cards.");
-          }
-        } else {
-          fixesA.push("Embed structured `offers` with real-time price and stock status.");
-        }
-      } else {
-        findingsA.push("No `Product` or `LocalBusiness` JSON-LD schema found.");
-        fixesA.push("Inject schema.org `Product` or `LocalBusiness` JSON-LD block.");
-      }
-
-      if (doc.querySelector('link[rel*="ucp"]') || html.includes("/.well-known/ucp")) {
-        scoreA += 4;
-        findingsA.push("Shopify UCP (`/.well-known/ucp`) capability signal detected.");
-      } else {
-        fixesA.push("Publish `/.well-known/ucp` capability manifest for autonomous cart handoff.");
-      }
-      scoreA = Math.min(25, scoreA);
-
-      // Pillar B: OpenAI ACP & robots.txt Split (25)
-      let scoreB = 0;
-      const findingsB = [];
-      const fixesB = [];
-      if (!robots.trim()) {
-        scoreB = 6;
-        findingsB.push("Missing `/robots.txt`; crawler split and sitemap directives absent.");
-        fixesB.push("Deploy `/robots.txt` separating `OAI-SearchBot` discovery from `GPTBot` training.");
-      } else {
-        const groups = parseRobotsClient(robots);
-        scoreB += 4;
-        if (isBotAllowedClient(groups, "OAI-SearchBot", "/products/") && isBotAllowedClient(groups, "Googlebot", "/products/")) {
-          scoreB += 8;
-          findingsB.push("`OAI-SearchBot` and `Googlebot` permitted on catalog routes.");
-        } else {
-          findingsB.push("CRITICAL: `OAI-SearchBot` or `Googlebot` blocked from storefront paths.");
-          fixesB.push("Allow `OAI-SearchBot` in `/robots.txt` so ChatGPT Search surfaces your catalog.");
-        }
-        const tracked = ["oai-searchbot", "gptbot", "claudebot", "google-extended"].filter(b => groups[b]);
-        if (tracked.length >= 3) {
-          scoreB += 7;
-          findingsB.push(`Explicit 4-bot policy split configured (${tracked.join(", ")}).`);
-        } else if (tracked.length >= 1) {
-          scoreB += 3;
-          fixesB.push("Declare explicit rules for `OAI-SearchBot`, `GPTBot`, `ClaudeBot`, and `Google-Extended`.");
-        } else {
-          fixesB.push("Separate search discovery crawlers from model training crawlers in `/robots.txt`.");
-        }
-        if (html.includes("/.well-known/acp.json") || robots.includes("/.well-known/acp.json")) {
-          scoreB += 6;
-          findingsB.push("OpenAI ACP (`/.well-known/acp.json`) merchant feed verified.");
-        } else if (robots.toLowerCase().includes("sitemap:")) {
-          scoreB += 3;
-          fixesB.push("Expose `/.well-known/acp.json` structured feed alongside XML Sitemap.");
-        } else {
-          fixesB.push("Add `Sitemap:` directive and `/.well-known/acp.json` feed.");
-        }
-      }
-      scoreB = Math.min(25, scoreB);
-
-      // Pillar C: x402 & llms.txt Discovery (25)
-      let scoreC = 0;
-      const findingsC = [];
-      const fixesC = [];
-      const llmsTrim = llms.trim();
-      if (llmsTrim) {
-        if (/^#\s+\S+/m.test(llmsTrim) && /^>\s+\S+/m.test(llmsTrim) && llmsTrim.includes("https://")) {
-          scoreC += 11;
-          findingsC.push("Valid `/llms.txt` Markdown index with H1, summary, and HTTPS endpoints.");
-        } else {
-          scoreC += 6;
-          fixesC.push("Include `# Title`, `> Summary`, and canonical HTTPS links in `/llms.txt`.");
-        }
-      } else {
-        findingsC.push("Missing `/llms.txt` agent discovery file.");
-        fixesC.push("Publish `/llms.txt` summarizing offerings, policies, and API/feed links.");
-      }
-
-      const linkHdr = headers["link"] || "";
-      const hasX402 = Boolean(headers["x-x402-endpoint"] || headers["x-payment-required"] || linkHdr.toLowerCase().includes("x402"));
-      if (hasX402) {
-        scoreC += 10;
-        findingsC.push("HTTP `X-X402-Endpoint` machine-payable discovery header verified.");
-      } else {
-        findingsC.push("No `X-X402-Endpoint` header detected for machine-settled agent calls.");
-        fixesC.push(`Add \`X-X402-Endpoint: ${STUDIO_CONFIG.x402Url}\` on edge responses.`);
-      }
-
-      const hasHsts = Boolean(headers["strict-transport-security"]);
-      const hasRelLink = /llms-txt|ucp|service-desc/i.test(linkHdr);
-      if (hasHsts && hasRelLink) {
-        scoreC += 4;
-        findingsC.push("HSTS and RFC 8288 `Link` headers active.");
-      } else if (hasHsts || hasRelLink) {
-        scoreC += 2;
-        fixesC.push("Pair `Strict-Transport-Security` with `Link: </llms.txt>; rel=\"llms-txt\"`.");
-      } else {
-        fixesC.push("Add HSTS and RFC 8288 `Link` discovery headers.");
-      }
-      scoreC = Math.min(25, scoreC);
-
-      // Pillar D: WCAG 2.2 AA & Mobile Click-to-Call (25)
-      let scoreD = 25;
-      const findingsD = [];
-      const fixesD = [];
-      const hasLang = /<html[^>]*\blang\s*=/i.test(html);
-      if (!hasLang) {
-        scoreD -= 2;
-        findingsD.push("WCAG 3.1.1: `<html>` tag lacks `lang` attribute.");
-        fixesD.push("Add `lang=\"en\"` on `<html>`.");
-      }
-      const vp = doc.querySelector('meta[name="viewport"]');
-      const vpContent = (vp ? (vp.getAttribute("content") || "") : "").toLowerCase();
-      if (!vpContent.includes("width=device-width")) {
-        scoreD -= 3;
-        findingsD.push("Mobile leak: Missing responsive `<meta name=\"viewport\">`.");
-        fixesD.push("Add `<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`.");
-      }
-      const telLinks = Array.from(doc.querySelectorAll('a[href^="tel:"]'));
-      if (telLinks.length === 0) {
-        scoreD -= 6;
-        findingsD.push("Mobile conversion leak: Zero `tel:` click-to-call anchors in DOM.");
-        fixesD.push("Add a mobile click-to-call `<\x61 href='tel:+18882255322'>` button (>=44x44px).");
-      } else {
-        findingsD.push(`Verified ${telLinks.length} clickable \`tel:\` phone CTA(s).`);
-      }
-
-      const imgs = Array.from(doc.querySelectorAll("img"));
-      const noAlt = imgs.filter(i => !i.hasAttribute("alt"));
-      const noDims = imgs.filter(i => !i.getAttribute("width") || !i.getAttribute("height"));
-      if (noAlt.length > 0) {
-        scoreD -= Math.min(4, noAlt.length * 2);
-        findingsD.push(`WCAG 1.1.1: ${noAlt.length} image(s) missing \`alt\` text.`);
-        fixesD.push("Add descriptive `alt` attributes to every product/service image.");
-      }
-      if (noDims.length > 0) {
-        scoreD -= 1;
-        fixesD.push("Specify explicit `width` and `height` on `<img>` elements to prevent CLS.");
-      }
-
-      const unlabeledBtns = Array.from(doc.querySelectorAll("button")).filter(b => {
-        return !(b.textContent.trim() || b.getAttribute("aria-label") || b.getAttribute("title"));
-      });
-      if (unlabeledBtns.length > 0) {
-        scoreD -= 3;
-        findingsD.push(`WCAG 4.1.2: ${unlabeledBtns.length} button(s) lack accessible text/label.`);
-        fixesD.push("Add `aria-label` to icon-only cart and navigation buttons.");
-      }
-
-      const inputs = Array.from(doc.querySelectorAll("input")).filter(inp => {
-        const t = (inp.getAttribute("type") || "text").toLowerCase();
-        return !["hidden", "submit", "button", "reset"].includes(t);
-      });
-      const unlabeledInputs = inputs.filter(inp => {
-        const id = inp.getAttribute("id");
-        const hasFor = id && doc.querySelector(`label[for="${CSS.escape(id)}"]`);
-        return !(hasFor || inp.closest("label") || inp.getAttribute("aria-label"));
-      });
-      if (unlabeledInputs.length > 0) {
-        scoreD -= 2;
-        findingsD.push(`WCAG 3.3.2: ${unlabeledInputs.length} form input(s) missing \`<label>\`.`);
-        fixesD.push("Associate every form `<input>` with a `<label for=\"...\">`.");
-      }
-
-      const blockingScripts = Array.from(doc.querySelectorAll("head script[src]")).filter(s => {
-        return !(s.hasAttribute("defer") || s.hasAttribute("async") || s.getAttribute("type") === "module");
-      });
-      if (blockingScripts.length >= 2) {
-        scoreD -= 4;
-        findingsD.push(`PageSpeed leak: ${blockingScripts.length} render-blocking scripts in \`<head>\`.`);
-        fixesD.push("Add `defer` or `async` to `<head>` scripts.");
-      } else if (blockingScripts.length === 1) {
-        scoreD -= 2;
-        fixesD.push("Add `defer` to synchronous `<head>` script.");
-      }
-      scoreD = Math.max(0, Math.min(25, scoreD));
-      if (scoreD === 25) findingsD.push("Zero WCAG 2.2 AA, mobile `tel:`, or render-blocking leaks found.");
-
-      const pillars = [
-        { id: "ucp_schema", title: "Shopify UCP & JSON-LD Schema", score: scoreA, weight: 0.11, findings: findingsA, fixes: fixesA },
-        { id: "acp_robots", title: "OpenAI ACP & robots.txt Split", score: scoreB, weight: 0.09, findings: findingsB, fixes: fixesB },
-        { id: "x402_llms", title: "x402 & llms.txt Discovery", score: scoreC, weight: 0.05, findings: findingsC, fixes: fixesC },
-        { id: "wcag_mobile", title: "WCAG 2.2 AA & Mobile Click-to-Call", score: scoreD, weight: 0.14, findings: findingsD, fixes: fixesD }
-      ].map(p => ({
-        ...p,
-        maxScore: 25,
-        status: p.score >= 21 ? "PASS" : (p.score >= 13 ? "WARN" : "FAIL"),
-        monthlyRisk: Math.round(baselineMonthlyRev * p.weight * ((25 - p.score) / 25))
-      }));
-
-      const totalScore = pillars.reduce((acc, p) => acc + p.score, 0);
-      const monthlyRisk = pillars.reduce((acc, p) => acc + p.monthlyRisk, 0);
-      const annualRisk = monthlyRisk * 12;
-      const grade = totalScore >= 90 ? "A" : (totalScore >= 80 ? "B" : (totalScore >= 65 ? "C" : (totalScore >= 50 ? "D" : "F")));
-
-      let origin = "https://shopify.dev";
-      try { const u = new URL(urlVal); origin = u.origin; } catch (e) {}
-
-      const patches = {
-        robots: `# RBVIV Systems — AI Search & Agentic Commerce Split\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /checkout/\n\nUser-agent: ClaudeBot\nDisallow: /checkout/\n\nUser-agent: Google-Extended\nDisallow: /checkout/\n\nSitemap: ${origin}/sitemap.xml`,
-        llms: `# Storefront Agent Index\n\n> Official machine-readable catalog, service hours, and agent checkout endpoints.\n\n- [Shopify UCP Manifest](${origin}/.well-known/ucp)\n- [OpenAI ACP Product Feed](${origin}/.well-known/acp.json)\n- [RBVIV x402 Gateway](${STUDIO_CONFIG.x402Url})`,
-        headers: `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload\nX-X402-Endpoint: ${STUDIO_CONFIG.x402Url}\nLink: <${origin}/llms.txt>; rel="llms-txt", <${origin}/.well-known/ucp>; rel="ucp"`
-      };
-
-      latestAuditReport = {
-        studio: STUDIO_CONFIG.studio,
-        contact_email: STUDIO_CONFIG.email,
-        target_url: urlVal,
-        overall_score: totalScore,
-        grade,
-        monthly_revenue_at_risk_usd: monthlyRisk,
-        annual_revenue_at_risk_usd: annualRisk,
-        pillars,
-        remediation_artifacts: patches,
-        checkout_routing: STUDIO_CONFIG
-      };
-
-      renderReport(latestAuditReport, baselineMonthlyRev);
-    }
-
-    function renderReport(rep, baselineRev) {
-      document.getElementById("kpiScore").textContent = rep.overall_score;
-      const badge = document.getElementById("kpiGradeBadge");
-      badge.textContent = "Grade " + rep.grade;
-      badge.className = "ml-auto px-2.5 py-0.5 rounded-full text-xs font-bold " + (
-        rep.overall_score >= 80 ? "bg-emerald-100 text-emerald-800" :
-        rep.overall_score >= 55 ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-800"
-      );
-
-      document.getElementById("kpiMonthlyRisk").textContent = "$" + rep.monthly_revenue_at_risk_usd.toLocaleString();
-      document.getElementById("kpiAnnualRisk").textContent = "$" + rep.annual_revenue_at_risk_usd.toLocaleString();
-      document.getElementById("kpiBaselineSub").textContent = "Against $" + Math.round(baselineRev).toLocaleString() + "/mo modeled volume.";
-
-      document.getElementById("patchRobots").textContent = rep.remediation_artifacts.robots;
-      document.getElementById("patchLlms").textContent = rep.remediation_artifacts.llms;
-      document.getElementById("patchHeaders").textContent = rep.remediation_artifacts.headers;
-
-      const mailSubject = encodeURIComponent(`Agent Readiness Upgrade (${rep.overall_score}/100) — ${rep.target_url}`);
-      document.getElementById("mailtoAuditLink").setAttribute("href", `mailto:${STUDIO_CONFIG.email}?subject=${mailSubject}`);
-
-      const container = document.getElementById("pillarCardsContainer");
-      container.innerHTML = rep.pillars.map(p => {
-        const pillColor = p.status === "PASS" ? "bg-emerald-100 text-emerald-800 border-emerald-200" :
-                          p.status === "WARN" ? "bg-amber-100 text-amber-800 border-amber-200" :
-                          "bg-rose-100 text-rose-800 border-rose-200";
-        const findingsHtml = p.findings.slice(0, 3).map(f => `<li class="text-xs text-slate-600">• ${escapeHtml(f)}</li>`).join("");
-        const fixesHtml = p.fixes.slice(0, 2).map(fx => `<li class="text-xs text-emerald-800 font-medium">→ ${escapeHtml(fx)}</li>`).join("");
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(p.title)}</h3>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full border shrink-0 ${pillColor}">${p.score}/25</span>
-              </div>
-              <p class="text-xs font-semibold text-rose-600 mt-1">$${p.monthlyRisk.toLocaleString()}/mo revenue at risk</p>
-              <ul class="mt-2.5 space-y-1">${findingsHtml}</ul>
-            </div>
-            ${fixesHtml ? `<ul class="pt-2.5 border-t border-slate-100 space-y-1">${fixesHtml}</ul>` : ""}
-          </div>
-        `;
-      }).join("");
-
-      const ctx = document.getElementById("pillarChart").getContext("2d");
-      const labels = ["UCP JSON-LD", "ACP / robots", "x402 / llms.txt", "WCAG & Mobile"];
-      const scores = rep.pillars.map(p => p.score);
-      if (chartInstance) chartInstance.destroy();
-      chartInstance = new Chart(ctx, {
-        type: "bar",
-        data: {
-          labels,
-          datasets: [{
-            label: "Pillar Score (Max 25)",
-            data: scores,
-            backgroundColor: scores.map(s => s >= 21 ? "#10b981" : (s >= 13 ? "#f59e0b" : "#f43f5e")),
-            borderRadius: 8
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            y: { beginAtZero: true, max: 25, ticks: { stepSize: 5 } }
-          },
-          plugins: { legend: { display: false } }
-        }
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-    }
-
-    function loadPreset(key) {
-      const p = PRESETS[key];
-      if (!p) return;
-      document.getElementById("targetUrlInput").value = p.url;
-      document.getElementById("visitorsRange").value = p.visitors;
-      document.getElementById("convRange").value = p.conv;
-      document.getElementById("aovRange").value = p.aov;
-      document.getElementById("htmlInputArea").value = p.html;
-      document.getElementById("robotsInputArea").value = p.robots;
-      document.getElementById("llmsInputArea").value = p.llms;
-      document.getElementById("headersInputArea").value = p.headers;
-      document.getElementById("fetchStatusBanner").classList.add("hidden");
-      evaluateAudit();
-    }
-
-    function switchTab(tabId) {
-      ["scorecard", "inspector", "remediation", "checkout"].forEach(id => {
-        document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId);
-      });
-      document.querySelectorAll(".view-tab").forEach(btn => {
-        const active = btn.getAttribute("data-tab") === tabId;
-        btn.classList.toggle("tab-active", active);
-        btn.classList.toggle("tab-inactive", !active);
-      });
-    }
-
-    async function fetchLiveUrl() {
-      const urlVal = document.getElementById("targetUrlInput").value.trim();
-      const banner = document.getElementById("fetchStatusBanner");
-      if (!urlVal.startsWith("https://")) {
-        banner.textContent = "Please enter a public https:// URL.";
-        banner.classList.remove("hidden");
-        return;
-      }
-      banner.textContent = "Probing HTTPS endpoint for public CORS headers and HTML...";
-      banner.classList.remove("hidden");
-      try {
-        const resp = await fetch(urlVal, { method: "GET" });
-        const text = await resp.text();
-        const hdrLines = [];
-        resp.headers.forEach((v, k) => hdrLines.push(`${k}: ${v}`));
-        document.getElementById("htmlInputArea").value = text.slice(0, 60000);
-        if (hdrLines.length) document.getElementById("headersInputArea").value = hdrLines.join("\n");
-        banner.textContent = "Fetched live HTTPS response. Audited rendered payload below.";
-        evaluateAudit();
-      } catch (err) {
-        banner.textContent = "Target storefront blocks browser cross-origin reads; paste its HTML/robots.txt in Tab 2 or run the RBVIV Apify Actor for server-side crawling.";
-        evaluateAudit();
-      }
-    }
-
-    window.addEventListener("DOMContentLoaded", () => {
-      if (window.lucide) window.lucide.createIcons();
-
-      document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.addEventListener("click", () => loadPreset(btn.getAttribute("data-preset")));
-      });
-
-      document.querySelectorAll(".view-tab").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
-      });
-
-      document.getElementById("auditForm").addEventListener("submit", e => {
-        e.preventDefault();
-        evaluateAudit();
-        showToast("Updated readiness score and revenue risk.");
-      });
-
-      document.getElementById("liveFetchBtn").addEventListener("click", fetchLiveUrl);
-      document.getElementById("recalcFromInspectorBtn").addEventListener("click", () => {
-        evaluateAudit();
-        switchTab("scorecard");
-        showToast("Re-audited custom payload.");
-      });
-
-      ["visitorsRange", "convRange", "aovRange"].forEach(id => {
-        document.getElementById(id).addEventListener("input", evaluateAudit);
-      });
-
-      document.getElementById("jumpCheckoutBtn").addEventListener("click", () => switchTab("checkout"));
-
-      document.querySelectorAll(".copy-patch-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const targetId = btn.getAttribute("data-copy-target");
-          copyTextSafe(document.getElementById(targetId).textContent);
-        });
-      });
-
-      document.getElementById("copyAllPatchesBtn").addEventListener("click", () => {
-        if (!latestAuditReport) return;
-        const bundle = [
-          "=== /robots.txt ===",
-          latestAuditReport.remediation_artifacts.robots,
-          "\n=== /llms.txt ===",
-          latestAuditReport.remediation_artifacts.llms,
-          "\n=== HTTP Edge Headers ===",
-          latestAuditReport.remediation_artifacts.headers
-        ].join("\n");
-        copyTextSafe(bundle);
-      });
-
-      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-        if (!latestAuditReport) return;
-        const blob = new Blob([JSON.stringify(latestAuditReport, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "rbviv_agent_readiness_audit.json";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(a.href);
-        showToast("Downloaded JSON audit receipt.");
-      });
-
-      loadPreset("shopify_leak");
-    });
-  </script>
 </body>
 </html>
