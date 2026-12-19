@@ -24,5 +24,5 @@ Production v2.0 upgrade for `https://raybv-iv.github.io/eu-ai-act-fee-calculator
 
 - **Author:** `RBVIV Systems`
 - **Git Author:** `RBVIV Systems <290066404+raybv-iv@users.noreply.github.com>`
-- **Operational Contact:** `ops@rbviv-x402.workers.dev`
+- **Operational Contact:** `https://github.com/raybv-iv`
 - **GitHub:** `https://github.com/raybv-iv`
