@@ -3,7 +3,7 @@
  * Deterministic Compliance, Fine Exposure & Remediation Cost Engine — v2.0.0
  *
  * Author: RBVIV Systems <290066404+raybv-iv@users.noreply.github.com>
- * Contact: ops@rbviv-x402.workers.dev
+ * Contact: https://github.com/raybv-iv
  * Repository: https://github.com/raybv-iv/eu-ai-act-fee-calculator-pages
  */
 (function (root, factory) {
@@ -377,7 +377,7 @@
     return [
       "# BOARD & GENERAL COUNSEL REGULATORY AUDIT MEMO",
       `**Prepared via:** RBVIV Systems — EU AI Act & EAA Compliance Engine v2.0.0`,
-      `**Audit Date:** ${aiResult.referenceDate} | **Contact:** ops@rbviv-x402.workers.dev`,
+      `**Audit Date:** ${aiResult.referenceDate} | **Contact:** https://github.com/raybv-iv`,
       `**Canonical Calculator:** https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/`,
       "",
       "## 1. Executive Exposure Summary",
