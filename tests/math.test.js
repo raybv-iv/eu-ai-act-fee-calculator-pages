@@ -98,6 +98,6 @@ test("Markdown memo and CSV exports contain required regulatory citations and li
   assert.match(md, /https:\/\/x402-edgar-fda-mcp\.rbviv-x402\.workers\.dev/);
   assert.match(md, /https:\/\/apify\.com\/rbviv-systems\/sec-edgar-openfda-mcp/);
   assert.match(md, /https:\/\/huggingface\.co\/datasets\/RBVIV\/sec-fda-grounded-eval-benchmark/);
-  assert.match(md, /ops@rbviv-x402\.workers\.dev/);
+  assert.match(md, /https:\/\/github\.com\/raybv\-iv/);
   assert.ok(csv.split("\n").length === 8);
 });
