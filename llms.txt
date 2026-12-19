@@ -1,17 +1,15 @@
-# RBVIV Systems — EU AI Act & EAA Storefront Exposure Calculator
+# EU AI Act & European Accessibility Act Compliance Calculator v2.0.0 (RBVIV Systems)
 
-> Machine-readable discovery & Universal Commerce Protocol (UCP / ACP) manifest for autonomous AI shopping, procurement, and regulatory compliance agents. Published by RBVIV Systems (ops@rbviv-x402.workers.dev).
+> Deterministic client-side regulatory exposure and remediation calculator for Regulation (EU) 2024/1689 (EU AI Act) and Directive (EU) 2019/882 (European Accessibility Act).
 
-## Canonical Endpoints & SKUs
-- Storefront Repository Slug: raybv-iv/eu-ai-act-fee-calculator-pages
-- Relative UCP Commerce Manifest Path: /.well-known/ucp.json
-- Primary Flagship Exposure Calculator: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
-- Remote Paid MCP & HTTP 402 Endpoint ($0.015 USD / call, Base USDC instant settlement): https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/mcp
-- Automated Batch Storefront Auditor (Apify Pay-Per-Event): https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor
-- Thin-Client IDE, Browser & WordPress Compliance Suite (v2.3.0): https://github.com/raybv-iv/rbviv-compliance-extensions/releases/tag/v2.3.0
-- Obsidian Compliance Audit Vault Plugin (v2.1.0): https://github.com/raybv-iv/obsidian-compliance-audit-vault/releases/tag/2.1.0
-
-## Pricing & Quote Parity Guarantee
-- Free Interactive Browser Calculator & Local <1s Preview Cap: $0.00 USD
-- x402 Per-Call Regulatory & Storefront Verification: $0.015 USD (USDC on Base, HTTP 402 Payment-Required protocol)
-- Apify PPE Automated Batch Crawl & Regression Gate: Pay-Per-Event ($0.00005 start + per-page rendered axe-core + UCP audit)
+- Canonical URL: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
+- Author: RBVIV Systems (https://github.com/raybv-iv)
+- GitHub: https://github.com/raybv-iv
+- Primary Data & Eval Endpoints:
+  - https://x402-edgar-fda-mcp.rbviv-x402.workers.dev
+  - https://apify.com/rbviv-systems/sec-edgar-openfda-mcp
+  - https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark
+- Live Paid Apify WCAG/EAA Auditor: https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor
+- Live Paid Apify CFTC & Event-Contract Clash Matrix: https://apify.com/rbviv-systems/cftc-cot-and-event-rule-clashes
+- Live Paid Apify IPv4 ARIN Pre-Escrow Auditor: https://apify.com/rbviv-systems/ipv4-arin-pre-escrow-hygiene
+- UCP Discovery: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/.well-known/ucp.json
