@@ -1,15 +1,15 @@
-# EU AI Act Penalty & Conformity Fee Calculator — RBVIV Systems
-> Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time.
+# EU AI Act & European Accessibility Act Compliance Calculator v2.0.0 (RBVIV Systems)
 
-## Canonical Interactive & Machine Endpoints
-- Interactive Scenario Calculator: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
-- Agent-Readiness, JSON-LD & MCP Spec: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html
-- Companion Apify Store PPE Actor (VbsI3YsjMp5ffHuqy): https://console.apify.com/actors/VbsI3YsjMp5ffHuqy/input
-- Live Base USDC x402 API ($0.015/call): https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/v1/eu-ai-act/classify
-- Turnkey Enterprise Implementation ($1,500-$3,500): mailto:ops@rbviv-x402.workers.dev
+> Deterministic client-side regulatory exposure and remediation calculator for Regulation (EU) 2024/1689 (EU AI Act) and Directive (EU) 2019/882 (European Accessibility Act).
 
-## Included Zero-Friction Capabilities
-- 3 real-world 1-click buyer presets with live sensitivity sliders
-- >1,000x ROI risk-versus-verification benchmark bar
-- 1-click JSON-LD / executive brief clipboard export
-- Direct MCP server bridge via `@apify/actors-mcp-server --actors VbsI3YsjMp5ffHuqy`
+- Canonical URL: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
+- Author: RBVIV Systems (https://github.com/raybv-iv)
+- GitHub: https://github.com/raybv-iv
+- Primary Data & Eval Endpoints:
+  - https://x402-edgar-fda-mcp.rbviv-x402.workers.dev
+  - https://apify.com/rbviv-systems/sec-edgar-openfda-mcp
+  - https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark
+- Live Paid Apify WCAG/EAA Auditor: https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor
+- Live Paid Apify CFTC & Event-Contract Clash Matrix: https://apify.com/rbviv-systems/cftc-cot-and-event-rule-clashes
+- Live Paid Apify IPv4 ARIN Pre-Escrow Auditor: https://apify.com/rbviv-systems/ipv4-arin-pre-escrow-hygiene
+- UCP Discovery: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/.well-known/ucp.json
