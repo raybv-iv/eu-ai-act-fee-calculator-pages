@@ -2,10 +2,12 @@
   "ucp_version": "2026-12",
   "merchant": {
     "name": "RBVIV Systems",
-    "contact": "ops@rbviv-x402.workers.dev",
+    "contact": "https://github.com/raybv-iv",
+    "intake_url": "https://github.com/raybv-iv/eu-ai-act-fee-calculator-pages/issues",
     "repo_slug": "raybv-iv/eu-ai-act-fee-calculator-pages",
     "llms_txt_path": "/llms.txt",
-    "ucp_manifest_path": "/.well-known/ucp.json"
+    "ucp_manifest_path": "/.well-known/ucp.json",
+    "zero_pii": true
   },
   "agent_protocols": [
     "UCP-1.0",
@@ -16,28 +18,26 @@
   "catalog": [
     {
       "sku": "rbviv-eu-ai-act-fee-calculator-pages-interactive-preview",
-      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Interactive Web & Thin-Client Preview)",
+      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Interactive Web Preview)",
       "price": "0.00",
       "currency": "USD",
       "availability": "InStock",
       "endpoint": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/"
     },
     {
-      "sku": "rbviv-x402-mcp-per-call",
-      "name": "RBVIV x402 Regulatory & Storefront Verification MCP Call",
+      "sku": "rbviv-eu-ai-act-fee-calculator-pages-mcp-call",
+      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Metered x402 MCP Call)",
       "price": "0.015",
       "currency": "USD",
       "availability": "InStock",
-      "settlement": "x402-base-usdc",
       "endpoint": "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/mcp"
     },
     {
-      "sku": "rbviv-apify-ppe-batch-auditor",
-      "name": "RBVIV Automated Batch Storefront & Regulatory PPE Auditor",
-      "price": "0.05",
+      "sku": "rbviv-eu-ai-act-fee-calculator-pages-apify-batch",
+      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Apify PPE Batch)",
+      "price": "0.025",
       "currency": "USD",
       "availability": "InStock",
-      "settlement": "apify-pay-per-event",
       "endpoint": "https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor"
     }
   ]
