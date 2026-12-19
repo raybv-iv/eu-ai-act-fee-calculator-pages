@@ -1,0 +1,27 @@
+name: Weekly EAA & Agentic Checkout DOM Regression Gate
+
+on:
+  schedule:
+    - cron: "15 9 * * 1"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.html"
+      - "llms.txt"
+      - ".well-known/ucp.json"
+      - "scripts/ci_eaa_ucp_dom_gate.mjs"
+
+permissions:
+  contents: read
+
+jobs:
+  eaa-and-ucp-dom-regression-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Deterministic WCAG 2.2 AA, Focus-Trap & UCP / llms.txt Parity Gate
+        run: node scripts/ci_eaa_ucp_dom_gate.mjs
