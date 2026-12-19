@@ -1,444 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>EU AI Act Penalty & Conformity Fee Calculator | RBVIV Systems</title>
-  <meta name="description" content="Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time."/>
-  <link rel="canonical" href="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/"/>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
-  <meta property="og:type" content="website"/>
-  <meta property="og:title" content="EU AI Act Penalty & Conformity Fee Calculator | RBVIV Systems"/>
-  <meta property="og:description" content="Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time."/>
-  <meta property="og:url" content="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/"/>
-  <meta property="og:image" content="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/og-card.svg"/>
-  <meta name="twitter:card" content="summary_large_image"/>
-  <meta name="twitter:title" content="EU AI Act Penalty & Conformity Fee Calculator | RBVIV Systems"/>
-  <meta name="twitter:description" content="Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time."/>
-  <meta name="twitter:image" content="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/og-card.svg"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU AI Act &amp; European Accessibility Act (EAA) Compliance &amp; Fine Calculator v2.0 | RBVIV Systems</title>
+  <meta name="description" content="Calculate EU AI Act (Regulation 2024/1689) Annex III high-risk conformity costs, Article 50 transparency &amp; Digital Omnibus deadlines (Aug 2, 2026 / Dec 2, 2026 / Dec 2, 2027), €15M–€35M turnover fine caps, and EAA (Directive 2019/882) e-commerce remediation ROI.">
+  <meta name="author" content="RBVIV Systems">
+  <link rel="canonical" href="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/">
+  <link rel="stylesheet" href="./assets/styles.css">
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "EU AI Act Penalty & Conformity Fee Calculator",
-  "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Web, Cloud API, MCP, Apify Store",
-  "url": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/",
-  "image": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/og-card.svg",
-  "description": "Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time.",
-  "provider": {
-    "@type": "Organization",
-    "name": "RBVIV Systems",
-    "url": "https://github.com/raybv-iv",
-    "email": "ops@rbviv-x402.workers.dev"
-  },
-  "offers": [
-    {
-      "@type": "Offer",
-      "name": "Live Base USDC x402 Single API Verification",
-      "price": "0.015",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/v1/eu-ai-act/classify"
-    },
-    {
-      "@type": "Offer",
-      "name": "Apify Store 1-Click Batch Audit (VbsI3YsjMp5ffHuqy)",
-      "price": "0.025",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://console.apify.com/actors/VbsI3YsjMp5ffHuqy/input"
-    },
-    {
-      "@type": "Offer",
-      "name": "Turnkey Fixed-Fee Enterprise Implementation",
-      "lowPrice": "1500",
-      "highPrice": "3500",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "url": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/agent-readiness.html"
-    }
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://raybv-iv.github.io/#organization",
+        "name": "RBVIV Systems",
+        "url": "https://github.com/raybv-iv",
+        "email": "https://github.com/raybv-iv",
+        "sameAs": [
+          "https://github.com/raybv-iv",
+          "https://apify.com/rbviv-systems/sec-edgar-openfda-mcp",
+          "https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark"
+        ]
+      },
+      {
+        "@type": "WebApplication",
+        "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/#webapp",
+        "name": "EU AI Act & EAA Compliance, Fine Exposure & Remediation Cost Calculator v2.0",
+        "url": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "softwareVersion": "2.0.0",
+        "creator": {
+          "@id": "https://raybv-iv.github.io/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "EU AI Act Annex III High-Risk Classifier & Article 99(6) SME vs Enterprise Fine Calculator",
+          "August 2, 2026 Statutory vs December 2, 2026 and December 2, 2027 Digital Omnibus Conformity Deadline Audit",
+          "European Accessibility Act (Directive 2019/882) Agency ($3,560-$10,000+) vs Automated PR Fixer Cost Comparator",
+          "1-Click Board-Ready Markdown (.md) and CSV (.csv) Compliance Schedule Export"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do EU AI Act maximum fines differ between SMEs/startups and large enterprises under Article 99?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Article 99 of Regulation (EU) 2024/1689, prohibited AI violations (Article 5) carry penalties up to €35,000,000 or 7% of global annual turnover, while Annex III high-risk, GPAI, and Article 50 transparency infringements carry up to €15,000,000 or 3% of global turnover. Crucially, under Article 99(6), for SMEs and startups the cap is whichever amount is LOWER, whereas for non-SME enterprises the cap is whichever amount is HIGHER."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the August 2, 2026, December 2, 2026, and December 2, 2027 EU AI Act conformity timelines?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "August 2, 2026 is the statutory general application date of Regulation (EU) 2024/1689 covering Article 50 transparency obligations and baseline governance. Under the European Digital Omnibus conformity alignment track addressing CEN-CENELEC harmonized standard readiness, December 2, 2026 serves as the harmonized standards and national sandbox readiness checkpoint, while December 2, 2027 acts as the extended Annex III high-risk conformity assessment deadline backstop alongside the August 2, 2027 Annex I regulated product safety deadline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do JavaScript accessibility overlays fail European Accessibility Act (Directive 2019/882) audits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Directive (EU) 2019/882 (enforced across EU Member States since June 28, 2025) requires underlying e-commerce DOM markup, keyboard traps, form labels, and checkout flows to conform to EN 301 549 (WCAG 2.1 AA). Runtime JavaScript overlay widgets do not remediate source-code DOM defects and have been rejected by European national market surveillance authorities, whereas automated AST pull-request fixers patch source templates directly at 70% to 85% lower cost than $3,560 to $10,000+ manual agency retainers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which businesses qualify for the EAA microenterprise exemption?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Under Article 4(5) of Directive (EU) 2019/882, microenterprises providing services are exempt only if they employ fewer than 10 persons AND have an annual turnover or annual balance sheet total not exceeding €2,000,000."
+            }
+          }
+        ]
+      }
+    ]
+  }
   </script>
-  <style>
-    :root {
-      --bg: #070b14;
-      --panel: #0f172a;
-      --panel-2: #111c33;
-      --border: #1e293b;
-      --accent: #38bdf8;
-      --accent-2: #22d3ee;
-      --danger: #f87171;
-      --ok: #34d399;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 0 0 132px 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 15% 0%, #0c2744 0%, var(--bg) 52%);
-      color: var(--text);
-      line-height: 1.55;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 44px; }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; }
-    .float-emblem { animation: floatPrism 4.2s ease-in-out infinite; display: inline-flex; }
-    @keyframes floatPrism {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    .badge {
-      display: inline-block; padding: 5px 11px; border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.38);
-      color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
-    }
-    .nav-links { display: flex; gap: 14px; font-size: 14px; font-weight: 600; }
-    .hero { margin: 26px 0 24px; }
-    .hero h1 { font-size: clamp(28px, 4vw, 42px); margin: 12px 0 10px; line-height: 1.15; }
-    .hero p { color: var(--muted); font-size: 17px; max-width: 820px; margin: 0; }
-    .preset-bar {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px 18px; margin-bottom: 22px;
-    }
-    .preset-header {
-      font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase;
-      letter-spacing: 0.05em; margin-bottom: 10px;
-    }
-    .preset-pills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .preset-pill {
-      cursor: pointer; border: 1px solid #334155; background: #162238; color: var(--text);
-      padding: 9px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
-      transition: all 0.16s ease;
-    }
-    .preset-pill:hover, .preset-pill.active {
-      background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #e0f2fe;
-    }
-    .preset-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px;
-    }
-    .card h2 { margin: 0 0 16px; font-size: 19px; }
-    .control { margin-bottom: 18px; }
-    .control-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
-    .control input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .control input[type="number"] {
-      width: 110px; background: #09101f; border: 1px solid #334155; color: var(--text);
-      border-radius: 8px; padding: 5px 8px; font-size: 14px; font-weight: 700; text-align: right;
-    }
-    .kpi-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
-    .kpi { background: #09101f; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
-    .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .kpi .val { font-size: 26px; font-weight: 800; margin-top: 6px; }
-    .kpi .val.danger { color: var(--danger); }
-    .kpi .val.ok { color: var(--ok); }
-    .roi-box {
-      background: #091326; border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px;
-      padding: 16px; margin-bottom: 16px;
-    }
-    .roi-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
-    .roi-mult {
-      background: rgba(52, 211, 153, 0.16); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4);
-      padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
-    }
-    .bar-row { margin-bottom: 10px; }
-    .bar-meta { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; color: #cbd5e1; }
-    .track { width: 100%; height: 11px; background: #1e293b; border-radius: 999px; overflow: hidden; }
-    .fill-risk { height: 100%; width: 100%; background: linear-gradient(90deg, #ef4444, #f97316); }
-    .fill-api { height: 100%; width: 2%; min-width: 6px; background: var(--accent); }
-    .copy-btn {
-      width: 100%; cursor: pointer; background: linear-gradient(90deg, #0284c7, #0ea5e9);
-      border: none; color: #fff; font-weight: 700; font-size: 14.5px; padding: 12px 16px;
-      border-radius: 12px; transition: opacity 0.15s ease;
-    }
-    .copy-btn:hover { opacity: 0.93; }
-    .sticky-drawer {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
-      background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(56, 189, 248, 0.35); padding: 12px 16px;
-    }
-    .drawer-inner {
-      max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-    }
-    @media (max-width: 820px) {
-      body { padding-bottom: 210px; }
-      .drawer-inner { grid-template-columns: 1fr; }
-    }
-    .cta-path {
-      display: flex; flex-direction: column; justify-content: center;
-      padding: 10px 14px; border-radius: 11px; border: 1px solid #1e293b;
-      background: #0f172a; color: var(--text); text-decoration: none !important;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-    .cta-path:hover { border-color: var(--accent); transform: translateY(-1px); }
-    .cta-path.primary { background: linear-gradient(135deg, #082f49, #0c4a6e); border-color: var(--accent); }
-    .cta-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 700; }
-    .cta-title { font-size: 13.5px; font-weight: 700; margin-top: 2px; color: #f8fafc; }
-</style>
+  <meta name="rbviv-studio-contact" content="https://github.com/raybv-iv">
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <span class="float-emblem"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 64 64" role="img" aria-label="RBVIV Center-Diamond V-Prism Emblem">
-  <defs>
-    <linearGradient id="hdr-wingL" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0EA5E9"/>
-      <stop offset="100%" stop-color="#1E3A8A"/>
-    </linearGradient>
-    <linearGradient id="hdr-wingR" x1="100%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE"/>
-      <stop offset="100%" stop-color="#0F172A"/>
-    </linearGradient>
-    <filter id="hdr-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#38BDF8" flood-opacity="0.45"/>
-    </filter>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B1120" stroke="#1E293B" stroke-width="2"/>
-  <polygon points="11,14 23,14 32,46 26,52" fill="url(#hdr-wingL)"/>
-  <polygon points="53,14 41,14 32,46 38,52" fill="url(#hdr-wingR)"/>
-  <polygon points="26,52 32,46 38,52 32,57" fill="#38BDF8"/>
-  <polygon points="32,15 40,25 32,35 24,25" fill="#38BDF8" filter="url(#hdr-glow)"/>
-  <polygon points="32,19 36.5,25 32,31 27.5,25" fill="#E0F2FE"/>
-</svg></span>
-        <div>
-          <div style="font-weight:800;font-size:16px;letter-spacing:0.02em;">RBVIV SYSTEMS</div>
-          <div style="font-size:12.5px;color:var(--muted);">Deterministic B2B Quant &amp; Agent-Payable Infrastructure</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#1E293B"/>
+          <path d="M8 9L18 28L23 18.5L13.5 9H8Z" fill="#38BDF8"/>
+          <path d="M28 9L18 28L23 18.5L28 9Z" fill="#2DD4BF"/>
+        </svg>
+        <div class="brand-meta">
+          <span class="brand-name">RBVIV Systems</span>
+          <span class="brand-sub">EU AI Act &amp; EAA Regulatory Engineering Suite v2.0.0</span>
         </div>
+      </a>
+      <div class="header-badges">
+        <span class="badge">Regulation (EU) 2024/1689</span>
+        <span class="badge">Directive (EU) 2019/882 (EAA)</span>
+        <span class="badge badge-accent">100% Client-Side • Zero Telemetry</span>
       </div>
-      <nav class="nav-links" aria-label="Hub navigation">
-        <a href="./index.html">Interactive Calculator</a>
-        <a href="./agent-readiness.html">Agent-Readiness &amp; MCP</a>
-        <a href="./llms.txt">llms.txt</a>
-      </nav>
-    </header>
+    </div>
+  </header>
+
+  <main class="container">
+<div id="rbviv-quick-presets" role="region" aria-label="Instant scenario presets" style="margin:12px auto;max-width:1100px;padding:10px 14px;border:1px solid #334155;border-radius:8px;background:#111827;color:#f8fafc;">
+  <span style="font-size:12px;font-weight:600;margin-right:8px;color:#93c5fd;">&lt;1s Presets:</span>
+  <button type="button" class="rbviv-preset-btn" data-preset='{"turnoverEur": "50000000", "systemCount": "4", "employeeCount": "120"}' style="margin:4px 6px 4px 0;padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:13px;cursor:pointer;">Quick Preset: Mid-Market SaaS (EUR 50M)</button>
+  <button type="button" class="rbviv-preset-btn" data-preset='{"turnoverEur": "500000000", "systemCount": "15", "employeeCount": "1200"}' style="margin:4px 6px 4px 0;padding:6px 12px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;font-size:13px;cursor:pointer;">Quick Preset: Enterprise AI (EUR 500M)</button>
+</div>
+<script>(function(){var b=document.getElementById('rbviv-quick-presets');if(!b)return;b.addEventListener('click',function(ev){var t=ev.target.closest('.rbviv-preset-btn');if(!t)return;var v=JSON.parse(t.getAttribute('data-preset')||'{}');Object.keys(v).forEach(function(id){var e=document.getElementById(id);if(!e)return;e.value=v[id];e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});});})();</script>
 
     <section class="hero">
-      <span class="badge">REGULATION (EU) 2024/1689 • ANNEX III & ART. 99</span>
-      <h1>EU AI Act Penalty & Conformity Fee Calculator</h1>
-      <p>Quantify Article 99 statutory turnover caps, SME lower-of protections, and itemized conformity budgets in real time.</p>
+      <h1>EU AI Act Annex III / Article 50 &amp; European Accessibility Act Compliance Calculator</h1>
+      <p>Model exact SME vs. Enterprise fine exposure (€15M–€35M vs. 1%–7% global turnover under Art. 99), compare August 2, 2026 statutory vs. December 2, 2026 / December 2, 2027 Digital Omnibus conformity deadlines, benchmark EAA e-commerce remediation costs ($3,560–$10,000+ agency vs. automated PR fixer), and export a 1-click board-ready Markdown &amp; CSV audit package.</p>
     </section>
 
-    <section class="preset-bar" aria-label="Load Real-World Scenario Presets">
-      <div class="preset-header">1-Click Load Real-World Scenario (Zero Manual Entry Required)</div>
-      <div class="preset-pills" id="presetPills">
-          <button type="button" class="preset-pill active" data-preset-idx="0">Series B FinTech Underwriting (€50M • 4 Systems)</button>
-          <button type="button" class="preset-pill" data-preset-idx="1">Enterprise HR SaaS Suite (€420M • 9 Systems)</button>
-          <button type="button" class="preset-pill" data-preset-idx="2">Biometric / Prohibited Edge Audit (€800M • Art. 5)</button>
+    <nav class="tab-bar" role="tablist" aria-label="Compliance Calculator Modules">
+      <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-ai-act" data-tab="tab-ai-act">
+        1. EU AI Act Annex III &amp; Art. 50 Audit
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-eaa" data-tab="tab-eaa">
+        2. EAA (2019/882) Remediation Cost Comparator
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-audit-export" data-tab="tab-audit-export">
+        3. Board Audit Memo Export &amp; Live MCP Endpoints
+      </button>
+    </nav>
+
+    <!-- TAB 1: EU AI ACT -->
+    <section id="tab-ai-act" class="tab-panel active" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>System &amp; Entity Parameters</h2>
+          <div class="form-group">
+            <label for="entityType">Entity Size Classification (Art. 99(6) Cap Rule)</label>
+            <select id="entityType">
+              <option value="sme">SME / Startup (&lt;250 staff &amp; ≤€50M turnover — LOWER cap applies)</option>
+              <option value="enterprise" selected>Large Enterprise (Non-SME — HIGHER of fixed EUR or % turnover applies)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="turnoverEur">Global Annual Worldwide Turnover (EUR €)</label>
+            <input type="number" id="turnoverEur" value="85000000" min="0" step="500000">
+            <span class="form-hint">Used to compute 1%, 3%, or 7% global turnover penalty threshold.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="riskProfile">AI System Classification (Annex III / Art. 5 / Art. 50 / GPAI)</label>
+            <select id="riskProfile">
+              <option value="annex3_employment_hr" selected>Annex III §4 — Employment, CV Screening &amp; Worker Management (3% / €15M)</option>
+              <option value="annex3_credit_insurance_essential">Annex III §5 — Credit Scoring, Health/Life Insurance &amp; Public Benefits (3% / €15M)</option>
+              <option value="annex3_biometrics">Annex III §1 — Remote Biometrics, Categorization &amp; Permitted Emotion AI (3% / €15M)</option>
+              <option value="annex3_critical_edu_justice">Annex III §§2,3,6,7,8 — Critical Infra, Education, Law Enforcement &amp; Justice (3% / €15M)</option>
+              <option value="art50_transparency">Article 50 — Customer Chatbots, Synthetic Media C2PA Watermarking &amp; Deepfakes (3% / €15M)</option>
+              <option value="gpai_model">Chapter V — General-Purpose AI (GPAI) / Systemic Risk &gt;10^25 FLOPs (3% / €15M)</option>
+              <option value="prohibited_art5">Article 5 Prohibited — Social Scoring, Subliminal or Workplace Emotion AI (7% / €35M)</option>
+              <option value="misleading_info_art99_5">Minimal Risk — Notified Body Information Supply Exposure Only (1% / €7.5M)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="operatorRole">Supply-Chain Operator Role (Art. 3)</label>
+            <select id="operatorRole">
+              <option value="provider" selected>Provider (Develops or places AI system on EU market under own name)</option>
+              <option value="deployer">Deployer (Uses high-risk AI system under professional authority in EU)</option>
+              <option value="product_manufacturer">Product Manufacturer (Integrates AI into Annex I regulated machinery/medical device)</option>
+              <option value="importer">Importer / Distributor (Places non-EU AI system onto Union market)</option>
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="systemCount">In-Scope AI Systems</label>
+              <input type="number" id="systemCount" value="2" min="1" max="100" step="1">
+            </div>
+            <div class="form-group">
+              <label for="eurToUsd">EUR → USD FX Rate</label>
+              <input type="number" id="eurToUsd" value="1.08" min="0.6" max="2.0" step="0.01">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="timelineTrack">Conformity Timeline Track</label>
+              <select id="timelineTrack">
+                <option value="digital_omnibus" selected>Digital Omnibus Alignment (Dec 2, 2026 / Dec 2, 2027)</option>
+                <option value="statutory_only">Strict Original Statutory Dates (Aug 2, 2026 / Aug 2, 2027)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="referenceDate">Audit Reference Date</label>
+              <input type="date" id="referenceDate" value="2026-12-17">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Live EU AI Act Fine &amp; Conformity Readout</h2>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Maximum Fine Cap</div>
+              <div class="kpi-value danger" id="kpiMaxFineEur">€15,000,000</div>
+              <div class="kpi-sub" id="kpiMaxFineSub">$16,200,000 USD</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Est. Conformity Budget</div>
+              <div class="kpi-value accent" id="kpiConformityEur">€66,700</div>
+              <div class="kpi-sub" id="kpiConformitySub">$72,036 USD est.</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Governing Deadline</div>
+              <div class="kpi-value" id="kpiDeadlineDate">2027-12-02</div>
+              <div class="kpi-sub" id="kpiDeadlineSub">350 days remaining</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Regulatory Risk Tier</div>
+              <div class="kpi-value" id="kpiRiskTier">High-Risk (Annex III)</div>
+              <div class="kpi-sub" id="kpiRiskRatio">224.9x fine-to-conformity multiple</div>
+            </div>
+          </div>
+
+          <div class="callout" id="aiRemediationCallout">
+            Article 99(3)-(5) Enterprise Cap applies.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Conformity &amp; Digital Omnibus Timeline Audit (vs. Reference Date)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Track</th>
+                  <th scope="col">Milestone &amp; Legal Basis</th>
+                  <th scope="col" class="num">Delta</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dynamicTimelineBody">
+                <tr>
+                  <td><strong>2026-08-02</strong></td>
+                  <td>Statutory Baseline</td>
+                  <td>Statutory General Application: Art. 50 Transparency &amp; Annex III Baseline (Art. 113)</td>
+                  <td class="num">137d elapsed</td>
+                  <td><span class="badge badge-danger">ACTIVE ENFORCEMENT</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2026-12-02</strong></td>
+                  <td>Digital Omnibus Track</td>
+                  <td>Digital Omnibus Harmonized Standards Cut-Off &amp; Sandbox Readiness Gate</td>
+                  <td class="num">15d elapsed</td>
+                  <td><span class="badge badge-danger">ACTIVE ENFORCEMENT</span></td>
+                </tr>
+                <tr>
+                  <td><strong>2027-12-02</strong></td>
+                  <td>Digital Omnibus Track</td>
+                  <td>Digital Omnibus Extended Annex III High-Risk Conformity Deadline</td>
+                  <td class="num">350d left</td>
+                  <td><span class="badge badge-accent">UPCOMING</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary download-md-btn">Download Markdown Audit Memo (.md)</button>
+            <button type="button" class="btn btn-outline download-csv-btn">Download CSV Schedule (.csv)</button>
+          </div>
+        </div>
       </div>
-      <div class="preset-note" id="presetNote">Annex III(5)(b) credit-scoring provider under SME lower-of cap analysis.</div>
+
+      <!-- Static Factual Reference Table for Search & AI Overview Extraction -->
+      <div class="card">
+        <h2>EU AI Act (Regulation (EU) 2024/1689) Statutory Penalty &amp; Conformity Reference Schedule</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Statutory Fine Caps, SME Rules, and 2025–2027 Enforcement Timelines under Regulation (EU) 2024/1689</caption>
+            <thead>
+              <tr>
+                <th scope="col">Infringement / Risk Tier</th>
+                <th scope="col">Articles</th>
+                <th scope="col" class="num">Fixed EUR Ceiling</th>
+                <th scope="col" class="num">Turnover Ceiling</th>
+                <th scope="col">Enterprise vs. SME Rule (Art. 99(6))</th>
+                <th scope="col">Conformity Window</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Prohibited AI Practices (Social scoring, subliminal manipulation, workplace emotion recognition, untargeted facial scraping)</td>
+                <td>Art. 5, Art. 99(3)</td>
+                <td class="num">€35,000,000</td>
+                <td class="num">7.0%</td>
+                <td>Enterprise: Higher of two • SME/Startup: Lower of two</td>
+                <td>Active since Feb 2, 2025</td>
+              </tr>
+              <tr>
+                <td>Annex III High-Risk AI Obligations (Biometrics, HR, Credit/Insurance, Education, Critical Infra, Law Enforcement, Justice)</td>
+                <td>Art. 6(2), Art. 9–27, Art. 99(4)</td>
+                <td class="num">€15,000,000</td>
+                <td class="num">3.0%</td>
+                <td>Enterprise: Higher of two • SME/Startup: Lower of two</td>
+                <td>Aug 2, 2026 statutory / Dec 2, 2027 Digital Omnibus backstop</td>
+              </tr>
+              <tr>
+                <td>Article 50 Transparency Duties (Chatbot human-interaction disclosure, C2PA synthetic content watermarking, deepfake notices)</td>
+                <td>Art. 50, Art. 99(4)</td>
+                <td class="num">€15,000,000</td>
+                <td class="num">3.0%</td>
+                <td>Enterprise: Higher of two • SME/Startup: Lower of two</td>
+                <td>Aug 2, 2026 statutory / Dec 2, 2026 Digital Omnibus gate</td>
+              </tr>
+              <tr>
+                <td>General-Purpose AI (GPAI) &amp; Systemic Risk Model Providers (&gt;10^25 FLOPs)</td>
+                <td>Art. 53, Art. 55, Art. 101</td>
+                <td class="num">€15,000,000</td>
+                <td class="num">3.0%</td>
+                <td>Commission fine up to 3% or €15M</td>
+                <td>Aug 2, 2025 (new) / Aug 2, 2027 (pre-existing models)</td>
+              </tr>
+              <tr>
+                <td>Supply of Incorrect, Incomplete, or Misleading Information to Notified Bodies / Authorities</td>
+                <td>Art. 99(5)</td>
+                <td class="num">€7,500,000</td>
+                <td class="num">1.0%</td>
+                <td>Enterprise: Higher of two • SME/Startup: Lower of two</td>
+                <td>Active across conformity filings</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <main class="grid">
-      <section class="card" aria-label="Interactive Parameters">
-        <h2>Interactive Scenario Parameters</h2>
-          <div class="control">
-            <div class="control-top">
-              <label for="rng-turnoverM">Annual Global Turnover (€ Millions)</label>
-              <input id="num-turnoverM" type="number" min="2" max="1000" step="1" value="50" aria-label="Annual Global Turnover (€ Millions) numeric input"/>
-            </div>
-            <input id="rng-turnoverM" type="range" min="2" max="1000" step="1" value="50"/>
+    <!-- TAB 2: EUROPEAN ACCESSIBILITY ACT -->
+    <section id="tab-eaa" class="tab-panel" role="tabpanel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>EAA (Directive 2019/882) Storefront Audit Inputs</h2>
+          <div class="form-group">
+            <label for="eaaJurisdiction">Primary EU Member State Enforcement Regime</label>
+            <select id="eaaJurisdiction">
+              <option value="germany_bfsg" selected>Germany — BFSG (Up to €100,000 fine + checkout suspension risk)</option>
+              <option value="france_rgaa">France — EAA / RGAA &amp; DGCCRF (Up to €250,000 cumulative administrative exposure)</option>
+              <option value="spain_ireland_strict">Spain / Ireland — Law 11/2023 &amp; S.I. 636/2023 (Up to €600,000 severe infringement)</option>
+              <option value="italy_agid">Italy — AgID / Stanca Law (Up to €500,000 or 5% turnover for large digital entities)</option>
+            </select>
           </div>
-          <div class="control">
-            <div class="control-top">
-              <label for="rng-systemCount">Annex III High-Risk AI Systems Deployed</label>
-              <input id="num-systemCount" type="number" min="1" max="40" step="1" value="4" aria-label="Annex III High-Risk AI Systems Deployed numeric input"/>
-            </div>
-            <input id="rng-systemCount" type="range" min="1" max="40" step="1" value="4"/>
-          </div>
-          <div class="control">
-            <div class="control-top">
-              <label for="rng-tierFactor">Statutory Cap Tier (3 = Annex III 3%, 7 = Art. 5 7%)</label>
-              <input id="num-tierFactor" type="number" min="1" max="7" step="1" value="3" aria-label="Statutory Cap Tier (3 = Annex III 3%, 7 = Art. 5 7%) numeric input"/>
-            </div>
-            <input id="rng-tierFactor" type="range" min="1" max="7" step="1" value="3"/>
-          </div>
-        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0;">
-          Need to run 50 to 50,000 targets automatically? Launch Actor <code>VbsI3YsjMp5ffHuqy</code> in Apify Store with pre-populated sample inputs or call <code>https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/v1/eu-ai-act/classify</code>.
-        </p>
-      </section>
 
-      <section class="card" aria-label="Quantified ROI & Executive Brief">
-        <h2>Live Exposure vs. Automated Verification ROI</h2>
-        <div class="kpi-pair">
-          <div class="kpi">
-            <div class="lbl" id="primaryLbl">Quantified Exposure / Opportunity</div>
-            <div class="val danger" id="primaryVal">$0</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="templateCount">Unique Storefront / App Page Templates</label>
+              <input type="number" id="templateCount" value="14" min="1" max="500" step="1">
+              <span class="form-hint">PDP, PLP, Cart, Checkout, Auth, Account, Search, Support.</span>
+            </div>
+            <div class="form-group">
+              <label for="violationCount">Detected WCAG 2.1/2.2 AA Failures</label>
+              <input type="number" id="violationCount" value="48" min="1" max="2000" step="1">
+              <span class="form-hint">Missing ARIA names, focus traps, contrast, checkout error states.</span>
+            </div>
           </div>
-          <div class="kpi">
-            <div class="lbl" id="secondaryLbl">Benchmark Remediation / Value</div>
-            <div class="val ok" id="secondaryVal">$0</div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="devHourlyUsd">Blended Engineering Cost ($/hr USD)</label>
+              <input type="number" id="devHourlyUsd" value="135" min="30" max="500" step="5">
+            </div>
+            <div class="form-group">
+              <label for="employeeCount">Total Headcount (Art. 4(5) Check)</label>
+              <input type="number" id="employeeCount" value="28" min="1" max="100000" step="1">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="eaaTurnoverEur">Annual Storefront / Entity Turnover (EUR €)</label>
+            <input type="number" id="eaaTurnoverEur" value="8500000" min="0" step="100000">
+            <span class="form-hint">Art. 4(5) exempts service microenterprises ONLY if &lt;10 staff AND ≤€2,000,000 turnover.</span>
           </div>
         </div>
 
-        <div class="roi-box">
-          <div class="roi-head">
-            <strong style="font-size:14px;">Visual ROI &amp; Risk Comparison Bar</strong>
-            <span class="roi-mult" id="roiBadge">&gt;1,000x Verification ROI</span>
-          </div>
-          <div class="bar-row">
-            <div class="bar-meta">
-              <span>Unverified Statutory Penalty / Fee / Margin Leak</span>
-              <strong id="barRiskTxt">$0</strong>
+        <div class="card">
+          <h2>EAA Year-1 Remediation Cost Comparison</h2>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Net Year-1 Savings</div>
+              <div class="kpi-value accent" id="kpiEaaSavings">$14,043</div>
+              <div class="kpi-sub" id="kpiEaaSavingsSub">88.3% saved vs. manual agency</div>
             </div>
-            <div class="track"><div class="fill-risk"></div></div>
-          </div>
-          <div class="bar-row" style="margin-bottom:4px;">
-            <div class="bar-meta">
-              <span>RBVIV Automated Check ($0.015 Base USDC x402 API / $0.025 Apify Batch)</span>
-              <strong style="color:var(--accent);">$0.015 – $0.025 (&gt;1,000x ROI)</strong>
+            <div class="kpi-box">
+              <div class="kpi-label">Automated PR Fixer Total</div>
+              <div class="kpi-value" id="kpiEaaPrCost">$2,150</div>
+              <div class="kpi-sub" id="kpiEaaPrSub">AST code fixes + CI gate</div>
             </div>
-            <div class="track"><div class="fill-api"></div></div>
+            <div class="kpi-box">
+              <div class="kpi-label">Manual Agency Total</div>
+              <div class="kpi-value" id="kpiEaaAgencyCost">$16,193</div>
+              <div class="kpi-sub" id="kpiEaaAgencySub">$3,560–$10,000+ audit + manual dev</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">National Statutory Ceiling</div>
+              <div class="kpi-value danger" id="kpiEaaFineCap">€100,000</div>
+              <div class="kpi-sub" id="kpiEaaFineSub">Market surveillance sales-ban exposure</div>
+            </div>
+          </div>
+
+          <div class="callout" id="eaaScopeCallout">
+            In-scope under Directive (EU) 2019/882 (active enforcement since June 28, 2025).
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Live Storefront Remediation TCO Comparison (USD Year 1)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Remediation Approach</th>
+                  <th scope="col" class="num">Audit / License</th>
+                  <th scope="col" class="num">Engineering Labor</th>
+                  <th scope="col" class="num">Re-Validation</th>
+                  <th scope="col" class="num">Year-1 Total</th>
+                  <th scope="col">EN 301 549 Status</th>
+                </tr>
+              </thead>
+              <tbody id="dynamicEaaComparisonBody">
+                <tr>
+                  <td><strong>Manual Accessibility Agency Retainer</strong></td>
+                  <td class="num">$7,240</td>
+                  <td class="num">$10,692 (79.2h)</td>
+                  <td class="num">$2,534</td>
+                  <td class="num"><strong>$20,466</strong></td>
+                  <td><span class="badge">Yes (Point-in-time)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Third-Party JS Overlay Widget</strong></td>
+                  <td class="num">$490</td>
+                  <td class="num">$0 (Unpatched DOM)</td>
+                  <td class="num">$0</td>
+                  <td class="num">$490</td>
+                  <td><span class="badge badge-danger">NON-COMPLIANT (100% DOM Risk)</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Automated DOM AST / PR Fixer + CI Gate</strong></td>
+                  <td class="num">$720</td>
+                  <td class="num">$1,431 (10.6h)</td>
+                  <td class="num">$0 (Automated CI)</td>
+                  <td class="num"><strong>$2,151</strong></td>
+                  <td><span class="badge badge-accent">COMPLIANT (Continuous EN 301 549)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary download-md-btn">Download Full EAA + AI Act Memo (.md)</button>
+            <button type="button" class="btn btn-outline download-csv-btn">Download CSV Cost Schedule (.csv)</button>
           </div>
         </div>
+      </div>
 
-        <button type="button" class="copy-btn" id="copyBriefBtn">
-          Copy Executive Brief / JSON-LD Fix to Clipboard
-        </button>
-        <pre id="briefPreview" style="margin-top:14px;background:#070c18;border:1px solid var(--border);border-radius:12px;padding:12px;font-size:12px;color:#cbd5e1;overflow-x:auto;white-space:pre-wrap;"></pre>
-      </section>
-    </main>
-  </div>
+      <!-- Static Factual EAA Reference Table -->
+      <div class="card">
+        <h2>European Accessibility Act (Directive 2019/882) Remediation Benchmark Table</h2>
+        <div class="table-wrap">
+          <table>
+            <caption>Industry Benchmark Comparison: Manual Agency Audit ($3,560–$10,000+) vs. JS Overlays vs. Automated AST PR Fixers</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Manual Accessibility Agency ($3,560–$10,000+)</th>
+                <th scope="col">Runtime JavaScript Overlay Widget</th>
+                <th scope="col">Automated DOM AST &amp; GitHub PR Fixer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Upfront Audit / Platform Cost</td>
+                <td>$3,560 (6-template SMB) to $10,000+ (multi-country storefront)</td>
+                <td>$490–$1,490/year recurring script license</td>
+                <td>$390–$2,400/year automated Playwright + axe-core + AST PR workflow</td>
+              </tr>
+              <tr>
+                <td>Source DOM &amp; Screen-Reader Conformance</td>
+                <td>Patches source templates manually over 4–10 weeks</td>
+                <td>Fails EN 301 549; leaves underlying HTML/JSX defects intact</td>
+                <td>Commits deterministic JSX/HTML semantic &amp; ARIA patches directly via PR</td>
+              </tr>
+              <tr>
+                <td>Regression Protection on New Deploys</td>
+                <td>None until next paid annual re-audit (+35% fee)</td>
+                <td>None; conflicts with native screen readers</td>
+                <td>Continuous GitHub Actions CI gate blocks non-conforming checkout merges</td>
+              </tr>
+              <tr>
+                <td>Developer Engineering Time per 50 Defects</td>
+                <td>75–90 hours reading PDF spreadsheets &amp; reproducing selectors</td>
+                <td>0 hours upfront; high emergency rework under legal demand</td>
+                <td>10–12 hours reviewing ready-to-merge pull requests</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-  <aside class="sticky-drawer" aria-label="3-Path Paid Conversion Drawer">
-    <div class="drawer-inner">
-      <a class="cta-path primary" href="https://console.apify.com/actors/VbsI3YsjMp5ffHuqy/input" target="_blank" rel="noopener">
-        <span class="cta-kicker">Path 1 • Zero-Config Batch</span>
-        <span class="cta-title">Run 1-Click Apify Store Batch Audit ($0.025) →</span>
-      </a>
-      <a class="cta-path" href="./agent-readiness.html#x402-mcp">
-        <span class="cta-kicker">Path 2 • Instant Agent API</span>
-        <span class="cta-title">Query Live $0.015 Base USDC x402 / MCP API →</span>
-      </a>
-      <a class="cta-path" href="mailto:ops@rbviv-x402.workers.dev?subject=Turnkey%20Implementation%20(eu-ai-act-fee-calculator-pages)&body=Requesting%20fixed-fee%20(%241%2C500-%243%2C500)%20implementation%20scoping%20for%20eu-ai-act-fee-calculator-pages.">
-        <span class="cta-kicker">Path 3 • Enterprise Turnkey</span>
-        <span class="cta-title">Book Fixed-Fee Implementation ($1,500–$3,500) →</span>
-      </a>
+    <!-- TAB 3: BOARD AUDIT MEMO EXPORT & CONVERSION CARDS -->
+    <section id="tab-audit-export" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>1-Click Board-Ready Markdown Audit Memo &amp; CSV Schedule Export</h2>
+        <p>Live-generated compliance briefing combining your exact EU AI Act Annex III / Article 50 parameters and European Accessibility Act (Directive 2019/882) remediation cost model. Ready to commit to internal GRC repositories, Notion/Confluence, or Board packets.</p>
+        <div class="btn-row rbviv-u-1">
+          <button type="button" class="btn btn-primary download-md-btn">Download Board Audit Memo (.md)</button>
+          <button type="button" class="btn btn-accent download-csv-btn">Download Line-Item CSV (.csv)</button>
+          <button type="button" class="btn btn-outline" id="copyMemoBtn">Copy Markdown to Clipboard</button>
+        </div>
+        <label for="auditMemoPreview" class="form-hint rbviv-u-2">Live Markdown Audit Output Preview:</label>
+        <textarea id="auditMemoPreview" class="memo-preview" readonly aria-label="Board-Ready Markdown Audit Memo Preview"></textarea>
+      </div>
+
+      <div class="card">
+        <h2>Production Regulatory Grounding &amp; Evaluation Infrastructure (RBVIV Systems)</h2>
+        <p>Connect your compliance, legal-tech, and Annex III financial/healthcare AI workflows to deterministic primary-source SEC EDGAR, openFDA, and grounded evaluation benchmarks built by RBVIV Systems:</p>
+        <div class="grid-3">
+          <article class="conversion-card">
+            <div>
+              <span class="badge badge-accent">Live x402 Worker • $0.015 Base USDC</span>
+              <h3>SEC EDGAR &amp; openFDA Grounded MCP Endpoint</h3>
+              <p>Zero-subscription HTTP 402 micropayment Model Context Protocol worker returning primary-source SEC filings, XBRL facts, and openFDA 510(k)/recall records with verifiable citations for Annex III high-risk AI grounding.</p>
+            </div>
+            <a class="btn btn-primary" href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev" target="_blank" rel="noopener">
+              Launch x402 MCP Worker →
+            </a>
+          </article>
+
+          <article class="conversion-card">
+            <div>
+              <span class="badge">Apify Store Actor • Pay-Per-Event</span>
+              <h3>Apify SEC EDGAR &amp; openFDA MCP Actor</h3>
+              <p>Managed cloud execution via Apify Pay-Per-Event ($0.015/event) for automated regulatory due diligence, medical-device Annex I predicate recall checks, and audit trail archival.</p>
+            </div>
+            <a class="btn btn-primary" href="https://apify.com/rbviv-systems/sec-edgar-openfda-mcp" target="_blank" rel="noopener">
+              Open on Apify Store →
+            </a>
+          </article>
+
+          <article class="conversion-card">
+            <div>
+              <span class="badge badge-warn">Hugging Face Dataset • Open Eval</span>
+              <h3>SEC &amp; FDA Grounded Eval Benchmark</h3>
+              <p>Deterministic hallucination and citation-fidelity benchmark dataset on Hugging Face for EU AI Act Article 15 accuracy/robustness testing and conformity technical files (Annex IV).</p>
+            </div>
+            <a class="btn btn-primary" href="https://huggingface.co/datasets/RBVIV/sec-fda-grounded-eval-benchmark" target="_blank" rel="noopener">
+              Inspect HF Benchmark →
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="rbviv-paid-checkout-mount" data-rbviv-vertical="eu_ai_eaa"></div>
+<footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RBVIV Systems</strong> • Deterministic Regulatory &amp; Financial Engineering Tools<br>
+        Operational Contact: <a href="https://github.com/raybv-iv">https://github.com/raybv-iv</a> • GitHub: <a href="https://github.com/raybv-iv" target="_blank" rel="noopener">https://github.com/raybv-iv</a>
+      </div>
+      <div>
+        Informational engineering model aligned with Regulation (EU) 2024/1689 &amp; Directive (EU) 2019/882 as of Dec 17, 2026.<br>
+        Deployed at $0.00/mo on Cloudflare Pages &amp; GitHub Pages.
+      </div>
     </div>
-  </aside>
+  </footer>
 
-  <script>
-    (function () {
-      const PRESETS = [{"label": "Series B FinTech Underwriting (€50M • 4 Systems)", "values": {"turnoverM": 50, "systemCount": 4, "tierFactor": 3}, "note": "Annex III(5)(b) credit-scoring provider under SME lower-of cap analysis."}, {"label": "Enterprise HR SaaS Suite (€420M • 9 Systems)", "values": {"turnoverM": 420, "systemCount": 9, "tierFactor": 3}, "note": "Annex III(4) recruitment & performance evaluation workflows across EU member states."}, {"label": "Biometric / Prohibited Edge Audit (€800M • Art. 5)", "values": {"turnoverM": 800, "systemCount": 6, "tierFactor": 7}, "note": "Article 5 prohibited-practice exposure stress test at 7% global turnover ceiling."}];
-      const INPUT_IDS = ["turnoverM", "systemCount", "tierFactor"];
-      const HUB_SLUG = "eu-ai-act-fee-calculator-pages";
-      const ACTOR_ID = "VbsI3YsjMp5ffHuqy";
-      const X402_URL = "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/v1/eu-ai-act/classify";
+  <script src="./assets/engine.js"></script>
+  <script src="./assets/app.js"></script>
 
-      function fmtMoney(sym, n) {
-        return sym + Math.round(n).toLocaleString("en-US");
-      }
-
-      function readValues() {
-        const out = {};
-        INPUT_IDS.forEach(function (id) {
-          const el = document.getElementById("num-" + id);
-          out[id] = Number(el ? el.value : 0);
-        });
-        return out;
-      }
-
-      function computeAndRender() {
-        const v = readValues();
-        
-          const turnoverEur = v.turnoverM * 1000000;
-          const pctCap = turnoverEur * (v.tierFactor / 100);
-          const fixedCap = v.tierFactor >= 7 ? 35000000 : (v.tierFactor >= 3 ? 15000000 : 7500000);
-          const primaryExposure = Math.round(Math.max(pctCap, Math.min(fixedCap, pctCap * 1.25)));
-          const conformityCost = v.systemCount * 24500;
-          const primaryLabel = "Max Statutory Article 99 Exposure";
-          const secondaryLabel = "Estimated Conformity & Dossier Budget";
-          const currencySym = "€";
-        
-        document.getElementById("primaryLbl").textContent = primaryLabel;
-        document.getElementById("secondaryLbl").textContent = secondaryLabel;
-        document.getElementById("primaryVal").textContent = fmtMoney(currencySym, primaryExposure);
-        document.getElementById("secondaryVal").textContent = fmtMoney(currencySym, conformityCost);
-        document.getElementById("barRiskTxt").textContent = fmtMoney(currencySym, primaryExposure);
-
-        const roiMultiple = Math.max(1000, Math.round(primaryExposure / 25));
-        document.getElementById("roiBadge").textContent =
-          ">" + roiMultiple.toLocaleString("en-US") + "x ROI vs $0.025 Batch Scan";
-
-        const briefPayload = {
-          "@context": "https://schema.org",
-          "@type": "Report",
-          "name": "EU AI Act Penalty & Conformity Fee Calculator — Executive Scenario Brief",
-          "hub": "https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/",
-          "apifyActorId": ACTOR_ID,
-          "x402Endpoint": X402_URL,
-          "inputs": v,
-          "metrics": {
-            "primaryMetric": primaryLabel,
-            "primaryAmount": fmtMoney(currencySym, primaryExposure),
-            "secondaryMetric": secondaryLabel,
-            "secondaryAmount": fmtMoney(currencySym, conformityCost),
-            "unitVerificationCostUsd": 0.015,
-            "batchAuditCostUsd": 0.025
-          }
-        };
-        document.getElementById("briefPreview").textContent = JSON.stringify(briefPayload, null, 2);
-      }
-
-      INPUT_IDS.forEach(function (id) {
-        const rng = document.getElementById("rng-" + id);
-        const num = document.getElementById("num-" + id);
-        rng.addEventListener("input", function () {
-          num.value = rng.value;
-          computeAndRender();
-        });
-        num.addEventListener("input", function () {
-          rng.value = num.value;
-          computeAndRender();
-        });
-      });
-
-      const pills = document.querySelectorAll(".preset-pill");
-      pills.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          pills.forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          const idx = Number(btn.getAttribute("data-preset-idx"));
-          const preset = PRESETS[idx];
-          if (preset) {
-            Object.keys(preset.values).forEach(function (k) {
-              const r = document.getElementById("rng-" + k);
-              const n = document.getElementById("num-" + k);
-              if (r && n) {
-                r.value = preset.values[k];
-                n.value = preset.values[k];
-              }
-            });
-            document.getElementById("presetNote").textContent = preset.note;
-            computeAndRender();
-          }
-        });
-      });
-
-      document.getElementById("copyBriefBtn").addEventListener("click", function () {
-        const txt = document.getElementById("briefPreview").textContent;
-        const btn = document.getElementById("copyBriefBtn");
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt);
-        }
-        btn.textContent = "Copied Executive Brief + JSON-LD to Clipboard!";
-        setTimeout(function () {
-          btn.textContent = "Copy Executive Brief / JSON-LD Fix to Clipboard";
-        }, 2200);
-      });
-
-      computeAndRender();
-    })();
-  </script>
+<nav class="rbviv-suite-bar" aria-label="RBVIV Systems APIs and Voice Briefing"><div class="rbviv-suite-links"><span>RBVIV Systems (index):</span><a href="https://x402-edgar-fda-mcp.rbviv-x402.workers.dev">x402 Regulatory MCP</a><a href="https://apify.com/rbviv-systems/sec-edgar-openfda-mcp">SEC and FDA Actor</a><a href="https://apify.com/rbviv-systems/sec-special-situations-arbitrage">Odd-Lot Screener</a> · <a href="https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor" rel="noopener">WCAG 2.2 &amp; EAA Storefront Auditor ($0.025/page)</a> · <a href="https://apify.com/rbviv-systems/cftc-cot-and-event-rule-clashes" rel="noopener">CFTC Event-Contract Rule Clash Scanner ($0.03/event)</a> · <a href="https://apify.com/rbviv-systems/ipv4-arin-pre-escrow-hygiene" rel="noopener">IPv4 ARIN Pre-Escrow Hygiene Auditor ($0.03/block)</a><a href="https://github.com/raybv-iv">GitHub Hub</a></div><div class="rbviv-voice-controls"><button type="button" class="rbviv-voice-btn" data-rbviv-voice="speak">Audio Briefing</button><button type="button" class="rbviv-voice-btn" data-rbviv-voice="stop">Stop</button></div></nav>
+<script src="assets/voice-walkthrough.js" defer></script>
+<script src="./assets/paid-batch-checkout.js" defer></script>
 </body>
 </html>
