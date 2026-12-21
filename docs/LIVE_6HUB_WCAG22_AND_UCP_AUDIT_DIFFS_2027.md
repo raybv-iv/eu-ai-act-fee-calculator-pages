@@ -1,6 +1,6 @@
 # RBVIV Storefront & Regulatory Compliance Suite v2.3.0 — Live 6-Hub DOM Audit & Copy-Ready Remediation Diffs
 
-Author: RBVIV Systems (`ops@rbviv-x402.workers.dev`)
+Author: RBVIV Systems (`290066404+raybv-iv@users.noreply.github.com`)
 Suite Release: https://github.com/raybv-iv/rbviv-compliance-extensions/releases/tag/v2.3.0
 Zero-Config Local DOM Parse Time Across All 6 Storefronts: `6.39 ms` (`<1s` engine)
 

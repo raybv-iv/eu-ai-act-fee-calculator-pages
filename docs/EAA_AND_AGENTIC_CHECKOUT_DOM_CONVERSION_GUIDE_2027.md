@@ -1,6 +1,6 @@
 # Why AI Shopping Agents and Human Screen Readers Fail on the Exact Same Broken Storefront DOMs
 
-Author: RBVIV Systems (`ops@rbviv-x402.workers.dev`)
+Author: RBVIV Systems (`290066404+raybv-iv@users.noreply.github.com`)
 Interactive Exposure & ROI Calculator: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
 Open-Source & Thin-Client Compliance Suite (v2.3.0): https://github.com/raybv-iv/rbviv-compliance-extensions/releases/tag/v2.3.0
 Automated CI & Batch Storefront Auditor: https://apify.com/rbviv-systems/wcag-eaa-storefront-auditor

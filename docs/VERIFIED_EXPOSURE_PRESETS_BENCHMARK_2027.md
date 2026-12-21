@@ -1,6 +1,6 @@
 # Verified 2027 EAA Statutory & Agentic Cart-Drop Exposure Benchmark (4 Industry Presets)
 
-Author: RBVIV Systems (`ops@rbviv-x402.workers.dev`)
+Author: RBVIV Systems (`290066404+raybv-iv@users.noreply.github.com`)
 Live Calculator: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
 
 | Industry Preset | Monthly Sessions / Orders | Est. Annual Agent Cart-Drop Loss | EAA Statutory Fine Band | Fix Cost (@ $125/hr + Audit) | Payback Window |

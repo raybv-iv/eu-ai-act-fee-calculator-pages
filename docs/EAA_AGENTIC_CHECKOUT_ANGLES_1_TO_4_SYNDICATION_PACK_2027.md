@@ -1,6 +1,6 @@
 # 2027 EAA & Agentic Checkout Syndication Pack — Content Angles 1 to 4
 
-Author: RBVIV Systems (`ops@rbviv-x402.workers.dev`)
+Author: RBVIV Systems (`290066404+raybv-iv@users.noreply.github.com`)
 Companion Angle #5 Guide: `EAA_AND_AGENTIC_CHECKOUT_DOM_CONVERSION_GUIDE_2027.md`
 Interactive Exposure Calculator: https://raybv-iv.github.io/eu-ai-act-fee-calculator-pages/
 Compliance Suite Release (v2.3.0): https://github.com/raybv-iv/rbviv-compliance-extensions/releases/tag/v2.3.0
