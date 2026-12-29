@@ -2,12 +2,14 @@
   "ucp_version": "2026-12",
   "merchant": {
     "name": "RBVIV Systems",
-    "contact": "https://github.com/raybv-iv",
-    "intake_url": "https://github.com/raybv-iv/eu-ai-act-fee-calculator-pages/issues",
+    "contact": "290066404+raybv-iv@users.noreply.github.com",
+    "intake_url": "https://www.dropbox.com/request/e3w0z5h0r52ffe0hefqs",
     "repo_slug": "raybv-iv/eu-ai-act-fee-calculator-pages",
     "llms_txt_path": "/llms.txt",
     "ucp_manifest_path": "/.well-known/ucp.json",
-    "zero_pii": true
+    "zero_pii": true,
+    "discovery_endpoint": "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/.well-known/mcp.json",
+    "mcp_endpoint": "https://x402-edgar-fda-mcp.rbviv-x402.workers.dev/mcp"
   },
   "agent_protocols": [
     "UCP-1.0",
@@ -18,7 +20,7 @@
   "catalog": [
     {
       "sku": "rbviv-eu-ai-act-fee-calculator-pages-interactive-preview",
-      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Interactive Web Preview)",
+      "name": "RBVIV Systems — EU AI Act & EAA Storefront Exposure Calculator (Interactive Web Preview)",
       "price": "0.00",
       "currency": "USD",
       "availability": "InStock",
@@ -26,7 +28,7 @@
     },
     {
       "sku": "rbviv-eu-ai-act-fee-calculator-pages-mcp-call",
-      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Metered x402 MCP Call)",
+      "name": "RBVIV Systems — EU AI Act & EAA Storefront Exposure Calculator (Metered x402 MCP Call)",
       "price": "0.015",
       "currency": "USD",
       "availability": "InStock",
@@ -34,7 +36,7 @@
     },
     {
       "sku": "rbviv-eu-ai-act-fee-calculator-pages-apify-batch",
-      "name": "RBVIV Systems \u2014 EU AI Act & EAA Storefront Exposure Calculator (Apify PPE Batch)",
+      "name": "RBVIV Systems — EU AI Act & EAA Storefront Exposure Calculator (Apify PPE Batch)",
       "price": "0.025",
       "currency": "USD",
       "availability": "InStock",
